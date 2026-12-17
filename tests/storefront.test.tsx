@@ -30,7 +30,7 @@ describe('SDESAIN storefront', () => {
 
   it('shows an empty state when the search has no matches', () => {
     render(<MemoryRouter><Catalog /></MemoryRouter>)
-    fireEvent.change(screen.getByRole('searchbox', { name: /cari nama/i }), { target: { value: 'produk-yang-tidak-ada' } })
+    fireEvent.change(screen.getByRole('searchbox', { name: /cari produk/i }), { target: { value: 'produk-yang-tidak-ada' } })
 
     expect(screen.getByRole('status').textContent).toMatch(/produk tidak ditemukan/i)
   })
