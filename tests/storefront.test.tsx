@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { Home } from '../src/pages/Home'
 import { Catalog } from '../src/pages/Catalog'
 import { ProductDetail } from '../src/pages/Product'
+import { Cart } from '../src/pages/Cart'
 import { ShopProvider } from '../src/store'
 import App from '../src/App'
 
@@ -51,6 +52,16 @@ describe('SDESAIN storefront', () => {
     expect(cart).toHaveLength(1)
     expect(cart[0].quantity).toBe(150)
     expect(cart[0].variant.Bahan).toBe('Vinyl Anti Air')
+  })
+
+  it('keeps a cart item at its minimum order quantity when decrementing', async () => {
+    const { products } = await import('../src/data')
+    const sticker = { ...products.find(product => product.id === 'stiker-diecut')! }
+    localStorage.setItem('sdesain-cart', JSON.stringify([{ key: 'stiker-diecut-Vinyl', product: sticker, quantity: 100, variant: { Bahan: 'Vinyl' } }]))
+    render(<MemoryRouter><ShopProvider><Cart /></ShopProvider></MemoryRouter>)
+    fireEvent.click(screen.getByRole('button', { name: /kurangi/i }))
+    const cart = JSON.parse(localStorage.getItem('sdesain-cart') || '[]')
+    expect(cart[0].quantity).toBe(100)
   })
 
   it('shows a helpful page for an unknown route', () => {
