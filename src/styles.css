@@ -39,3 +39,10 @@
 @media(max-width:390px){.hero-photo-art{height:245px;padding-inline:12px}.hero-photo-main{min-height:190px}.hero-photo-stamp{width:60px;height:60px}.hero-photo-stamp strong{font-size:16px}}
 
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.not-found-page{display:grid;place-items:center;min-height:58vh}
+.not-found-card{max-width:620px;text-align:center;padding:42px 28px;border:1px solid var(--line);border-radius:20px;background:white;box-shadow:var(--shadow)}
+.not-found-icon{width:70px;height:70px;display:grid;place-items:center;margin:0 auto 18px;border-radius:20px;background:#e7fbfd;color:#0789ad}
+.not-found-card h1{font:800 clamp(26px,4vw,38px)/1.15 'Plus Jakarta Sans';color:var(--navy);margin:12px 0}
+.not-found-card p{font-size:13px;line-height:1.75;color:var(--muted);max-width:500px;margin:0 auto 22px}
+.not-found-card .hero-buttons{justify-content:center}
