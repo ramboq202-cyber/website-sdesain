@@ -1,0 +1,91 @@
+import { useEffect, useState } from 'react'
+import { categories as demoCategories, products as demoProducts, type Product } from '../data'
+import { isSupabaseConfigured, supabase } from './supabase'
+
+export type CatalogCategory = { id?: string; name: string; icon: string; description: string }
+type DbProduct = {
+  id: string; name: string; slug: string; short_description: string | null; description: string | null
+  pricing_type: 'fixed' | 'calculator' | 'quote'; availability: string; min_order_qty: number
+  starting_price: number | null; cover_image_path: string | null; is_featured: boolean
+}
+type DbCategory = { id: string; name: string; description: string | null }
+type DbOption = { id: string; product_id: string; name: string; sort_order: number }
+type DbOptionValue = { option_id: string; label: string; value: string; sort_order: number }
+
+const categoryIcons: Record<string, string> = {
+  'Stiker & Label': '✳', 'Kemasan & Packaging': '▧', 'Kartu Nama': '▤',
+  'Brosur & Flyer': '▱', 'Banner & Media Promosi': '▥', 'Buku & Agenda': '▣', Merchandise: '☕',
+}
+
+export function useCatalog() {
+  const [products, setProducts] = useState<Product[]>(isSupabaseConfigured ? [] : demoProducts.map(p => ({ ...p, priceKnown: true })))
+  const [categories, setCategories] = useState<CatalogCategory[]>(isSupabaseConfigured
+    ? [] : demoCategories)
+  const [loading, setLoading] = useState(isSupabaseConfigured)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (!supabase || !isSupabaseConfigured) return
+    let active = true
+    async function load() {
+      setLoading(true)
+      setError('')
+      const [productResult, categoryResult, linkResult, optionResult, valueResult] = await Promise.all([
+        supabase!.from('products').select('id,name,slug,short_description,description,pricing_type,availability,min_order_qty,starting_price,cover_image_path,is_featured').eq('is_published', true).neq('availability', 'unavailable').order('created_at', { ascending: false }),
+        supabase!.from('categories').select('id,name,description').eq('is_active', true).order('sort_order').order('name'),
+        supabase!.from('product_categories').select('product_id,category_id'),
+        supabase!.from('product_options').select('id,product_id,name,sort_order').order('sort_order'),
+        supabase!.from('product_option_values').select('option_id,label,value,sort_order').eq('is_active', true).order('sort_order'),
+      ])
+      if (!active) return
+      const failure = productResult.error || categoryResult.error || linkResult.error || optionResult.error || valueResult.error
+      if (failure) {
+        setError('Katalog belum dapat dimuat. Silakan coba muat ulang halaman.')
+        setProducts([])
+        setCategories([])
+        setLoading(false)
+        return
+      }
+      const categoryById = new Map((categoryResult.data || []).map((c: DbCategory) => [c.id, c]))
+      const categoryForProduct = new Map<string, string>()
+      for (const link of linkResult.data || []) {
+        const category = categoryById.get(link.category_id)
+        if (category) categoryForProduct.set(link.product_id, category.name)
+      }
+      const valuesByOption = new Map<string, DbOptionValue[]>()
+      for (const value of valueResult.data || []) {
+        const list = valuesByOption.get(value.option_id) || []
+        list.push(value as DbOptionValue)
+        valuesByOption.set(value.option_id, list)
+      }
+      const optionsByProduct = new Map<string, { label: string; values: string[] }[]>()
+      for (const option of optionResult.data || []) {
+        const list = optionsByProduct.get(option.product_id) || []
+        list.push({ label: option.name, values: (valuesByOption.get(option.id) || []).map(v => v.label || v.value) })
+        optionsByProduct.set(option.product_id, list)
+      }
+      const mapped: Product[] = (productResult.data || []).map((row: DbProduct) => {
+        const image = row.cover_image_path
+          ? supabase!.storage.from('product-images').getPublicUrl(row.cover_image_path).data.publicUrl
+          : '/assets/brand/logo-bulat.webp'
+        return {
+          id: row.id, name: row.name, category: categoryForProduct.get(row.id) || 'Lainnya',
+          price: Number(row.starting_price || 0), priceKnown: row.starting_price !== null,
+          unit: 'pesanan', description: row.short_description || row.description || '',
+          image, badge: row.is_featured ? 'Pilihan' : undefined,
+          options: optionsByProduct.get(row.id) || [], minOrder: row.min_order_qty,
+          pricingQuantity: 1, quantityUnit: 'pesanan',
+        }
+      })
+      setProducts(mapped)
+      setCategories((categoryResult.data || []).map((c: DbCategory) => ({
+        id: c.id, name: c.name, icon: categoryIcons[c.name] || '✦', description: c.description || 'Lihat pilihan produk kategori ini.',
+      })))
+      setLoading(false)
+    }
+    void load()
+    return () => { active = false }
+  }, [])
+
+  return { products, categories, loading, error }
+}
