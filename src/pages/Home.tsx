@@ -13,7 +13,7 @@ const trustItems = [
 
 export function Home() {
   const { products, categories, loading, error } = useCatalog()
-  const featured = products.filter(p => p.priceKnown !== undefined || true).slice(0, 4)
+  const featured = products.slice(0, 4)
   const heroImages = demoProducts.slice(0, 3)
   return <div className="home-page">
     <section className="hero wrap">
