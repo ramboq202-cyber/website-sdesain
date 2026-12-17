@@ -16,7 +16,7 @@ describe('SDESAIN storefront', () => {
     expect(screen.getByRole('heading', { name: /buat brand lebih berkesan/i })).toBeTruthy()
     expect(screen.getByRole('link', { name: /jelajahi katalog/i }).getAttribute('href')).toBe('/produk')
     expect(screen.getByRole('heading', { name: /kategori produk/i })).toBeTruthy()
-    expect(screen.getByText(/data contoh untuk referensi/i)).toBeTruthy()
+    expect(screen.getByText(/harga dan spesifikasi mengikuti data katalog sd esain|harga dan spesifikasi mengikuti data katalog sdesain/i)).toBeTruthy()
   })
 
   it('filters catalog by category and search text', () => {
