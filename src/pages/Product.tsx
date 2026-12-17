@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { Heart, ShoppingCart, CheckCircle2, ChevronRight } from 'lucide-react'
 import { formatRupiah } from '../data'
@@ -13,8 +13,9 @@ export function ProductDetail(){
  const nav=useNavigate()
  const [quantity,setQuantity]=useState(p?.minOrder||1)
  const [variant,setVariant]=useState<Record<string,string>>({})
+ useEffect(() => { if (p) setQuantity(p.minOrder) }, [p?.id])
  if(loading)return <div className="wrap page-wrap"><div className="empty-state">Memuat detail produk...</div></div>
- if(!p)return <div className="wrap page-wrap"><div className="empty-state" role="status"><h1>{error ? 'Katalog belum tersedia' : 'Produk tidak ditemukan'}</h1><p>{error || 'Produk mungkin sudah tidak tersedia atau alamat halaman tidak tepat.'}<Link className="btn btn-primary" to="/produk">Kembali ke katalog</Link></div></div>
+ if(!p)return <div className="wrap page-wrap"><div className="empty-state" role="status"><h1>{error ? 'Katalog belum tersedia' : 'Produk tidak ditemukan'}</h1><p>{error || 'Produk mungkin sudah tidak tersedia atau alamat halaman tidak tepat.'}</p><Link className="btn btn-primary" to="/produk">Kembali ke katalog</Link></div></div>
  const selected=Object.fromEntries(p.options.map(o=>[o.label,variant[o.label]||o.values[0]]))
  return <div className="wrap page-wrap">
   <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Beranda</Link><ChevronRight size={14}/><Link to="/produk">Produk</Link><ChevronRight size={14}/><span aria-current="page">{p.name}</span></nav>
