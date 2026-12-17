@@ -50,7 +50,7 @@ export function Admin() {
       if (!active) return
       setUser(!error && data.user ? { id: data.user.id, email: data.user.email } : null)
       setAuthReady(true)
-    }).catch(() => {
+    }, () => {
       if (active) {
         setUser(null)
         setAuthReady(true)
