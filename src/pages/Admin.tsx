@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
+import { AdminCatalog } from './AdminCatalog'
 
 type AdminAccess = 'checking' | 'allowed' | 'denied'
 type AdminRecord = { role: string; is_active: boolean }
@@ -28,6 +29,7 @@ export function Admin() {
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
+  const [section, setSection] = useState<'dashboard' | 'catalog'>('dashboard')
 
   useEffect(() => {
     if (!supabase || !isSupabaseConfigured) {
@@ -172,7 +174,7 @@ export function Admin() {
       <aside className="admin-sidebar">
         <div className="admin-brand"><b>SDESAIN<small>ADMIN PANEL</small></b></div>
         {items.map(([Icon, label], index) => (
-          <button className={index === 0 ? 'active' : ''} key={label} type="button" disabled={index !== 0}>
+          <button className={(index === 0 && section === 'dashboard') || (index === 1 && section === 'catalog') ? 'active' : ''} key={label} type="button" disabled={index > 1} onClick={() => setSection(index === 1 ? 'catalog' : 'dashboard')}>
             <Icon size={17} />{label}
           </button>
         ))}
