@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import { SiteLayout } from './components/SiteLayout'
 import { Home } from './pages/Home'
 import { Catalog } from './pages/Catalog'
