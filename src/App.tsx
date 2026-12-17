@@ -7,11 +7,22 @@ import { Cart } from './pages/Cart'
 import { ContentPage } from './pages/ContentPages'
 import { Admin } from './pages/Admin'
 import { NotFound } from './pages/NotFound'
-export default function App(){
- return <Routes><Route element={<SiteLayout/>}>
-  <Route path="/" element={<Home/>}/><Route path="/produk" element={<Catalog/>}/><Route path="/produk/:id" element={<ProductDetail/>}/>
-  <Route path="/keranjang" element={<Cart/>}/><Route path="/wishlist" element={<ContentPage kind="wishlist"/>}/>
-  {['portfolio','tentang-kami','blog','outlet','faq','kontak','custom','checkout','pembayaran','konfirmasi','lacak-pesanan','akun','ulasan-komplain'].map(path=><Route key={path} path={'/'+path} element={<ContentPage kind={path}/>}/>)}
-  <Route path="/admin/*" element={<Admin/>}/><Route path="*" element={<NotFound/>}/>
- </Route></Routes>
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<SiteLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/produk" element={<Catalog />} />
+        <Route path="/produk/:id" element={<ProductDetail />} />
+        <Route path="/keranjang" element={<Cart />} />
+        <Route path="/wishlist" element={<ContentPage kind="wishlist" />} />
+        {['portfolio', 'tentang-kami', 'blog', 'outlet', 'faq', 'kontak', 'custom', 'checkout', 'pembayaran', 'konfirmasi', 'lacak-pesanan', 'akun', 'ulasan-komplain'].map(path => (
+          <Route key={path} path={'/' + path} element={<ContentPage kind={path} />} />
+        ))}
+        <Route path="*" element={<NotFound />} />
+      </Route>
+      <Route path="/admin/*" element={<Admin />} />
+    </Routes>
+  )
 }
