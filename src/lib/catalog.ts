@@ -59,7 +59,7 @@ export function useCatalog() {
         valuesByOption.set(value.option_id, list)
       }
       const optionsByProduct = new Map<string, { label: string; values: string[] }[]>()
-      for (const option of optionResult.data || []) {
+      for (const option of (optionResult.data || []) as DbOption[]) {
         const list = optionsByProduct.get(option.product_id) || []
         list.push({ label: option.name, values: (valuesByOption.get(option.id) || []).map(v => v.label || v.value) })
         optionsByProduct.set(option.product_id, list)
