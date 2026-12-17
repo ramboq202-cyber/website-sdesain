@@ -174,7 +174,7 @@ export function Admin() {
       <aside className="admin-sidebar">
         <div className="admin-brand"><b>SDESAIN<small>ADMIN PANEL</small></b></div>
         {items.map(([Icon, label], index) => (
-          <button className={(index === 0 && section === 'dashboard') || (index === 1 && section === 'catalog') ? 'active' : ''} key={label} type="button" disabled={index > 1} onClick={() => setSection(index === 1 ? 'catalog' : 'dashboard')}>
+          <button className={(index === 0 && section === 'dashboard') || (index === 1 && section === 'catalog') ? 'active' : ''} key={label} type="button" disabled={index > 1} onClick={() => { if (index === 0) setSection('dashboard'); if (index === 1) setSection('catalog') }}>
             <Icon size={17} />{label}
           </button>
         ))}
@@ -185,20 +185,22 @@ export function Admin() {
           <span>Dashboard Admin</span>
           <button className="admin-signout" onClick={handleSignOut} disabled={busy}><LogOut size={15} /> Keluar</button>
         </div>
-        <div className="admin-welcome">
-          <span className="eyebrow">CONTROL CENTER</span>
-          <h1>Dashboard Admin</h1>
-          <p>Selamat datang. Autentikasi dan status admin aktif telah diverifikasi.</p>
-        </div>
-        <div className="admin-notice">
-          <ShieldCheck />
-          <div><b>Akses admin terverifikasi</b><p>{user.email || 'Akun admin'} memiliki status admin aktif.</p><small>Modul pengelolaan data akan diaktifkan bertahap setelah pengujian setiap fitur.</small></div>
-        </div>
-        <div className="admin-module-grid">
-          <div><Package /><b>Produk</b><span>Pengelolaan katalog sedang disiapkan.</span></div>
-          <div><ShoppingCart /><b>Pesanan</b><span>Data pesanan belum diaktifkan.</span></div>
-          <div><FileText /><b>Konten Website</b><span>Halaman dan blog sedang disiapkan.</span></div>
-        </div>
+        {section === 'catalog' ? <AdminCatalog /> : <>
+          <div className="admin-welcome">
+            <span className="eyebrow">CONTROL CENTER</span>
+            <h1>Dashboard Admin</h1>
+            <p>Selamat datang. Autentikasi dan status admin aktif telah diverifikasi.</p>
+          </div>
+          <div className="admin-notice">
+            <ShieldCheck />
+            <div><b>Akses admin terverifikasi</b><p>{user.email || 'Akun admin'} memiliki status admin aktif.</p><small>Kelola katalog melalui menu Produk.</small></div>
+          </div>
+          <div className="admin-module-grid">
+            <button type="button" onClick={() => setSection('catalog')}><Package /><b>Produk & Kategori</b><span>Tambah, edit, publikasikan, dan kelola foto produk.</span></button>
+            <div><ShoppingCart /><b>Pesanan</b><span>Belum diaktifkan. Checkout online belum menerima pembayaran.</span></div>
+            <div><FileText /><b>Konten Website</b><span>Halaman dan blog belum diaktifkan.</span></div>
+          </div>
+        </>}
       </section>
     </div>
   )
