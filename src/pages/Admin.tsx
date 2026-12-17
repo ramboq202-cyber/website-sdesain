@@ -81,8 +81,7 @@ export function Admin() {
         if (!active) return
         const record = data as AdminRecord | null
         setAccess(!error && record?.is_active === true && ['owner', 'admin'].includes(record.role) ? 'allowed' : 'denied')
-      })
-      .catch(() => {
+      }, () => {
         if (active) setAccess('denied')
       })
 
