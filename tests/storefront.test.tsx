@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { Home } from '../src/pages/Home'
 import { Catalog } from '../src/pages/Catalog'
@@ -20,7 +20,7 @@ describe('SDESAIN storefront', () => {
     render(<MemoryRouter><Catalog /></MemoryRouter>)
 
     fireEvent.click(screen.getByRole('button', { name: /stiker & label/i }))
-    const search = screen.getByRole('searchbox', { name: /cari nama/i })
+    const search = screen.getByRole('searchbox', { name: /cari produk/i })
     fireEvent.change(search, { target: { value: 'die cut' } })
 
     expect(screen.getByText('Stiker Die Cut Custom')).toBeTruthy()
@@ -38,7 +38,7 @@ describe('SDESAIN storefront', () => {
   it('stores the selected product variant and quantity in the cart', () => {
     render(
       <MemoryRouter initialEntries={['/produk/stiker-diecut']}>
-        <ShopProvider><ProductDetail /></ShopProvider>
+        <ShopProvider><Routes><Route path="/produk/:id" element={<ProductDetail />} /></Routes></ShopProvider>
       </MemoryRouter>,
     )
 
@@ -55,7 +55,7 @@ describe('SDESAIN storefront', () => {
   it('does not present an unknown product as valid content', () => {
     render(
       <MemoryRouter initialEntries={['/produk/produk-tidak-ada']}>
-        <ShopProvider><ProductDetail /></ShopProvider>
+        <ShopProvider><Routes><Route path="/produk/:id" element={<ProductDetail />} /></Routes></ShopProvider>
       </MemoryRouter>,
     )
 
