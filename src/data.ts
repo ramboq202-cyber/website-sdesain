@@ -1,5 +1,5 @@
 export type Product = {
-  id: string; name: string; category: string; price: number; unit: string; description: string;
+  id: string; name: string; category: string; price: number; priceKnown?: boolean; unit: string; description: string;
   image: string; badge?: string; options: { label: string; values: string[] }[]; minOrder: number; pricingQuantity: number; quantityUnit: string;
 }
 export const categories = [
