@@ -60,6 +60,14 @@ describe('Admin authentication gate', () => {
     expect(screen.queryByRole('heading', { name: /dashboard admin/i })).toBeNull()
   })
 
+  it('denies an active account with an unrecognized role', async () => {
+    mocks.getUser.mockResolvedValue({ data: { user: { id: 'staff-id', email: 'staff@example.com' } }, error: null })
+    mocks.maybeSingle.mockResolvedValue({ data: { role: 'customer', is_active: true }, error: null })
+    render(<MemoryRouter><Admin /></MemoryRouter>)
+    expect(await screen.findByText(/akun ini tidak memiliki hak akses admin/i)).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: /dashboard admin/i })).toBeNull()
+  })
+
   it('shows the dashboard only for an active admin record', async () => {
     mocks.getUser.mockResolvedValue({ data: { user: { id: 'owner-id', email: 'owner@example.com' } }, error: null })
     mocks.maybeSingle.mockResolvedValue({ data: { role: 'owner', is_active: true }, error: null })
