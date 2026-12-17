@@ -5,6 +5,7 @@ import { Home } from '../src/pages/Home'
 import { Catalog } from '../src/pages/Catalog'
 import { ProductDetail } from '../src/pages/Product'
 import { ShopProvider } from '../src/store'
+import App from '../src/App'
 
 describe('SDESAIN storefront', () => {
   it('shows the home hero and working catalog navigation', () => {
@@ -50,6 +51,12 @@ describe('SDESAIN storefront', () => {
     expect(cart).toHaveLength(1)
     expect(cart[0].quantity).toBe(150)
     expect(cart[0].variant.Bahan).toBe('Vinyl Anti Air')
+  })
+
+  it('shows a helpful page for an unknown route', () => {
+    render(<MemoryRouter initialEntries={['/alamat-tidak-ada']}><ShopProvider><App /></ShopProvider></MemoryRouter>)
+    expect(screen.getByRole('heading', { name: /halaman tidak ditemukan/i })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /lihat katalog/i }).getAttribute('href')).toBe('/produk')
   })
 
   it('does not present an unknown product as valid content', () => {
