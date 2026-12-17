@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { ImagePlus, Pencil, Plus, RefreshCw, Save, Trash2, X } from 'lucide-react'
+import { Pencil, Plus, RefreshCw, Save, Trash2, X } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type Category = { id: string; name: string; slug: string; description: string | null; is_active: boolean; sort_order: number }
@@ -67,6 +67,8 @@ export function AdminCatalog() {
 
   async function uploadImage(): Promise<string | null> {
     if (!imageFile || !supabase) return form.cover_image_path || null
+    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
+    if (!allowed.includes(imageFile.type) || imageFile.size > 5 * 1024 * 1024) throw new Error('Foto harus JPG, PNG, WEBP, atau AVIF dengan ukuran maksimal 5 MB.')
     const ext = imageFile.name.split('.').pop()?.toLowerCase() || 'jpg'
     const path = `products/${crypto.randomUUID()}.${ext}`
     const { error: uploadError } = await supabase.storage.from('product-images').upload(path, imageFile, { upsert: false, contentType: imageFile.type })
@@ -87,7 +89,7 @@ export function AdminCatalog() {
         short_description: form.short_description || null, description: form.description || null,
         pricing_type: form.pricing_type, availability: form.availability, stock_type: form.stock_type,
         min_order_qty: Math.max(1, Math.floor(Number(form.min_order_qty) || 1)),
-        starting_price: form.starting_price === null || form.starting_price === '' as unknown as number ? null : Number(form.starting_price),
+        starting_price: form.starting_price === null ? null : Number(form.starting_price),
         cover_image_path: imagePath, is_featured: form.is_featured, is_published: form.is_published,
       }
       let productId = form.id
