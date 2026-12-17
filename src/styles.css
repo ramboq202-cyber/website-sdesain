@@ -46,3 +46,13 @@
 .not-found-card h1{font:800 clamp(26px,4vw,38px)/1.15 'Plus Jakarta Sans';color:var(--navy);margin:12px 0}
 .not-found-card p{font-size:13px;line-height:1.75;color:var(--muted);max-width:500px;margin:0 auto 22px}
 .not-found-card .hero-buttons{justify-content:center}
+
+.cart-row-info>span{display:block;color:#728098;font-size:10px;margin:4px 0}
+.cart-row-info>strong{display:block;color:#0b1028;font-size:13px}
+.cart-row-info>strong small{font-size:9px;font-weight:600;color:#77839a}
+.cart-quantity{display:grid;gap:5px;justify-items:center}
+.cart-quantity>label,.cart-quantity>small{font-size:9px;color:#6c7890}
+.quantity-stepper input{width:46px;min-width:0;border:0;background:transparent;text-align:center;font-size:12px;font-weight:800;color:#1c2a4a;padding:4px 0}
+.quantity-stepper input::-webkit-inner-spin-button,.quantity-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.checkout-disabled-note{display:block;margin-top:10px;color:#8a6570;font-size:9px;line-height:1.5}
+@media(max-width:760px){.cart-row{grid-template-columns:64px minmax(0,1fr) auto;gap:12px}.cart-quantity{grid-column:2;justify-items:start}.cart-row .remove-button{grid-column:3;grid-row:1}.cart-quantity .quantity-stepper{display:flex;align-items:center}.cart-row-info{min-width:0}}
