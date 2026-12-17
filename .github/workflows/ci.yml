@@ -1,7 +1,7 @@
 name: SDESAIN CI
 on:
   push:
-    branches: [main, 'feat/sdesain-website-foundation']
+    branches: [main, 'feat/sdesain-website-foundation', 'feat/sdesain-commerce-readiness']
   pull_request:
     branches: [main]
 jobs:
