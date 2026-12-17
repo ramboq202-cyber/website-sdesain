@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { Admin } from '../src/pages/Admin'
@@ -10,7 +10,6 @@ const mocks = vi.hoisted(() => ({
   signOut: vi.fn(),
   from: vi.fn(),
   maybeSingle: vi.fn(),
-  eq: vi.fn(),
 }))
 
 vi.mock('../src/lib/supabase', () => ({
