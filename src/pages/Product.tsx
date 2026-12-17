@@ -3,4 +3,26 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { Heart, ShoppingCart, CheckCircle2, ChevronRight } from 'lucide-react'
 import { products, formatRupiah } from '../data'
 import { useShop } from '../store'
-export function ProductDetail(){const {id}=useParams();const p=products.find(x=>x.id===id);const {addToCart,toggleWishlist,wishlist}=useShop();const nav=useNavigate();const [quantity,setQuantity]=useState(p?.minOrder||100);const [variant,setVariant]=useState<Record<string,string>>({});if(!p)return <div className="wrap page-wrap empty-state">Produk tidak ditemukan. <Link to="/produk">Kembali ke katalog</Link></div>;const selected=Object.fromEntries(p.options.map(o=>[o.label,variant[o.label]||o.values[0]]));return <div className="wrap page-wrap"><div className="breadcrumbs"><Link to="/">Beranda</Link><ChevronRight size={14}/><Link to="/produk">Produk</Link><ChevronRight size={14}/>{p.name}</div><div className="detail-layout"><div className="detail-image"><img src={p.image} alt={p.name}/><span>Foto produk ilustrasi</span></div><div className="detail-info"><span className="eyebrow">{p.category}</span><h1>{p.name}</h1><p>{p.description}</p><strong className="detail-price">Mulai {formatRupiah(p.price)} <small>/ {p.unit}</small></strong><div className="variant-fields">{p.options.map(o=><label key={o.label}>{o.label}<select value={selected[o.label]} onChange={e=>setVariant(v=>({...v,[o.label]:e.target.value}))}>{o.values.map(v=><option key={v}>{v}</option>)}</select></label>)}</div><label className="quantity-field">Jumlah (minimum {p.minOrder})<input type="number" min={p.minOrder} value={quantity} onChange={e=>setQuantity(Math.max(p.minOrder,Number(e.target.value)||p.minOrder))}/></label><div className="detail-actions"><button className="btn btn-primary" onClick={()=>{addToCart(p,quantity,selected);nav('/keranjang')}}><ShoppingCart size={17}/> Tambah ke Keranjang</button><button className="icon-button" onClick={()=>toggleWishlist(p.id)} aria-label="Wishlist"><Heart fill={wishlist.includes(p.id)?'currentColor':'none'}/></button></div><div className="safe-note"><CheckCircle2/> Pilihan varian dan jumlah akan disimpan sebagai item pesanan terpisah di keranjang.</div></div></div></div>}
+
+export function ProductDetail(){
+ const {id}=useParams()
+ const p=products.find(x=>x.id===id)
+ const {addToCart,toggleWishlist,wishlist}=useShop()
+ const nav=useNavigate()
+ const [quantity,setQuantity]=useState(p?.minOrder||1)
+ const [variant,setVariant]=useState<Record<string,string>>({})
+ if(!p)return <div className="wrap page-wrap"><div className="empty-state" role="status"><h1>Produk tidak ditemukan</h1><p>Produk mungkin sudah tidak tersedia atau alamat halaman tidak tepat.</p><Link className="btn btn-primary" to="/produk">Kembali ke katalog</Link></div></div>
+ const selected=Object.fromEntries(p.options.map(o=>[o.label,variant[o.label]||o.values[0]]))
+ return <div className="wrap page-wrap">
+  <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Beranda</Link><ChevronRight size={14}/><Link to="/produk">Produk</Link><ChevronRight size={14}/><span aria-current="page">{p.name}</span></nav>
+  <div className="detail-layout">
+   <div className="detail-media-column"><div className="detail-image"><img src={p.image} alt={`Contoh visual ${p.name}`} /><span className="image-caption">Gambar ilustrasi produk</span></div><p className="demo-disclaimer">Foto dan detail merupakan referensi contoh. Hasil akhir mengikuti spesifikasi pesanan yang dikonfirmasi.</p></div>
+   <div className="detail-info"><span className="eyebrow">{p.category}</span><h1>{p.name}</h1><p>{p.description}</p><strong className="detail-price">Contoh mulai {formatRupiah(p.price)} <small>/ {p.unit}</small></strong>
+    <div className="variant-fields">{p.options.map(o=><label key={o.label}>{o.label}<select value={selected[o.label]} onChange={e=>setVariant(v=>({...v,[o.label]:e.target.value}))}>{o.values.map(v=><option key={v} value={v}>{v}</option>)}</select></label>)}</div>
+    <label className="quantity-field">Jumlah (minimum {p.minOrder} {p.unit})<input type="number" min={p.minOrder} step="1" value={quantity} onChange={e=>setQuantity(Math.max(p.minOrder,Math.floor(Number(e.target.value)||p.minOrder)))} /></label>
+    <div className="detail-actions"><button type="button" className="btn btn-primary" onClick={()=>{addToCart(p,quantity,selected);nav('/keranjang')}}><ShoppingCart size={17}/> Tambah ke Keranjang</button><button type="button" className="icon-button" onClick={()=>toggleWishlist(p.id)} aria-label={wishlist.includes(p.id)?'Hapus dari wishlist':'Simpan ke wishlist'} aria-pressed={wishlist.includes(p.id)}><Heart fill={wishlist.includes(p.id)?'currentColor':'none'}/></button></div>
+    <div className="safe-note"><CheckCircle2/> Keranjang saat ini menyimpan pilihan di perangkat ini. Harga dan detail akhir perlu dikonfirmasi sebelum transaksi.</div>
+   </div>
+  </div>
+ </div>
+}
