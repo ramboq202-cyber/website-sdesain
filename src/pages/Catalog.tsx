@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { Search, SlidersHorizontal, ArrowUpDown, ArrowRight, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { categories, products, formatRupiah } from '../data'
+import { formatRupiah } from '../data'
+import { useCatalog } from '../lib/catalog'
 
 type SortMode = 'Urutan awal' | 'Nama A-Z' | 'Harga Terendah' | 'Harga Tertinggi'
 
 export function Catalog(){
+ const { products, categories, loading, error } = useCatalog()
  const [query,setQuery]=useState('')
  const [category,setCategory]=useState('Semua')
  const [sort,setSort]=useState<SortMode>('Urutan awal')
@@ -24,9 +26,9 @@ export function Catalog(){
    <section className="catalog-content" aria-label="Daftar produk">
     <div className="catalog-toolbar"><label htmlFor="catalog-search"><Search aria-hidden="true"/><span className="visually-hidden">Cari produk</span><input id="catalog-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari nama, kategori, atau deskripsi produk..." /></label><div><ArrowUpDown size={16} aria-hidden="true"/><label className="sort-label" htmlFor="catalog-sort">Urutkan</label><select id="catalog-sort" value={sort} onChange={e=>setSort(e.target.value as SortMode)}><option>Urutan awal</option><option>Nama A-Z</option><option>Harga Terendah</option><option>Harga Tertinggi</option></select></div></div>
     <div className="catalog-result-row"><p className="result-count" aria-live="polite">Menampilkan {list.length} dari {products.length} produk</p>{(query||category!=='Semua')&&<button type="button" className="clear-filter" onClick={()=>{setQuery('');setCategory('Semua')}}><X size={14}/> Hapus filter</button>}</div>
-    <div className="product-grid">{list.map(p=><Link to={'/produk/'+p.id} className="product-card" key={p.id}><div className="product-image"><img src={p.image} alt={p.name} loading="lazy"/>{p.badge&&<span className="product-badge">{p.badge}</span>}</div><div className="product-info"><small>{p.category}</small><b>{p.name}</b><strong>Contoh mulai {formatRupiah(p.price)} <small>/ {p.unit}</small></strong><span className="product-cta">Lihat Detail <ArrowRight size={13}/></span></div></Link>)}</div>
+    {loading ? <div className="empty-state">Memuat katalog produk...</div> : error ? <div className="empty-state" role="alert">{error}</div> : <div className="product-grid">{list.map(p=><Link to={'/produk/'+p.id} className="product-card" key={p.id}><div className="product-image"><img src={p.image} alt={p.name} loading="lazy"/>{p.badge&&<span className="product-badge">{p.badge}</span>}</div><div className="product-info"><small>{p.category}</small><b>{p.name}</b><strong>{p.priceKnown === false ? "Hubungi untuk harga" : `Mulai ${formatRupiah(p.price)}`}</strong><span className="product-cta">Lihat Detail <ArrowRight size={13}/></span></div></Link>)}</div>
     {!list.length&&<div className="empty-state" role="status">Produk tidak ditemukan. Ubah kata kunci atau kategori pencarian Anda.</div>}
-    <p className="demo-disclaimer">Harga dan spesifikasi produk di halaman ini merupakan data contoh. Harga final bergantung pada ukuran, bahan, finishing, jumlah, dan konfirmasi SDESAIN.</p>
+    <p className="demo-disclaimer">Harga dan spesifikasi ditampilkan sesuai data katalog SDESAIN. Produk dengan harga penawaran akan dikonfirmasi sebelum pesanan disetujui.</p>
    </section>
   </div>
  </div>
