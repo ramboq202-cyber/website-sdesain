@@ -7,6 +7,7 @@ import { ProductDetail } from '../src/pages/Product'
 import { Cart } from '../src/pages/Cart'
 import { ShopProvider } from '../src/store'
 import App from '../src/App'
+import { Header } from '../src/components/Header'
 
 describe('SDESAIN storefront', () => {
   it('shows the home hero and working catalog navigation', () => {
@@ -62,6 +63,13 @@ describe('SDESAIN storefront', () => {
     fireEvent.click(screen.getByRole('button', { name: /kurangi/i }))
     const cart = JSON.parse(localStorage.getItem('sdesain-cart') || '[]')
     expect(cart[0].quantity).toBe(100)
+  })
+
+  it('counts cart lines rather than the number of pieces in the header badge', async () => {
+    const { products } = await import('../src/data')
+    localStorage.setItem('sdesain-cart', JSON.stringify([{ key: 'sticker', product: products[0], quantity: 100, variant: { Bahan: 'Vinyl' } }]))
+    render(<MemoryRouter><ShopProvider><Header /></ShopProvider></MemoryRouter>)
+    expect(screen.getByRole('link', { name: /keranjang, 1 item/i })).toBeTruthy()
   })
 
   it('shows a helpful page for an unknown route', () => {
