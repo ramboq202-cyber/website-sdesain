@@ -70,7 +70,8 @@ export function useCatalog() {
           : '/assets/brand/logo-bulat.webp'
         return {
           id: row.id, name: row.name, category: categoryForProduct.get(row.id) || 'Lainnya',
-          price: Number(row.starting_price || 0), priceKnown: row.starting_price !== null,
+          price: Number(row.starting_price || 0), priceKnown: row.pricing_type !== 'quote' && row.starting_price !== null,
+          pricingType: row.pricing_type, availability: row.availability as Product['availability'],
           unit: 'pesanan', description: row.short_description || row.description || '',
           image, badge: row.is_featured ? 'Pilihan' : undefined,
           options: optionsByProduct.get(row.id) || [], minOrder: row.min_order_qty,
