@@ -27,6 +27,7 @@ export function AdminCatalog() {
   const [categories, setCategories] = useState<Category[]>([])
   const [productCategories, setProductCategories] = useState<Record<string, string>>({})
   const [form, setForm] = useState<ProductForm>(emptyProduct)
+  const [optionsText, setOptionsText] = useState('')
   const [categoryName, setCategoryName] = useState('')
   const [categoryDescription, setCategoryDescription] = useState('')
   const [editingCategory, setEditingCategory] = useState<string | null>(null)
@@ -60,7 +61,21 @@ export function AdminCatalog() {
 
   function editProduct(product: ProductRow) {
     setForm({ ...product, short_description: product.short_description || '', description: product.description || '', cover_image_path: product.cover_image_path || '', category_id: productCategories[product.id] || '' })
-    setImageFile(null); setError(''); setNotice('')
+    setImageFile(null); setError(''); setNotice(''); setOptionsText('')
+    if (supabase) {
+      void supabase.from('product_options').select('id,name,sort_order').eq('product_id', product.id).order('sort_order').then(async ({ data, error: optionError }) => {
+        if (optionError) { setError('Opsi produk gagal dimuat.'); return }
+        const groups = data || []
+        const ids = groups.map(group => group.id)
+        if (!ids.length) return
+        const { data: values, error: valueError } = await supabase!.from('product_option_values').select('option_id,label,price_delta').in('option_id', ids).eq('is_active', true).order('sort_order')
+        if (valueError) { setError('Nilai opsi produk gagal dimuat.'); return }
+        setOptionsText(groups.map(group => {
+          const entries = (values || []).filter(value => value.option_id === group.id).map(value => Number(value.price_delta) ? value.label + ' | ' + Number(value.price_delta) : value.label)
+          return group.name + ': ' + entries.join(', ')
+        }).join('\\n'))
+      })
+    }
     setTab('products')
     document.getElementById('admin-product-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
@@ -105,7 +120,37 @@ export function AdminCatalog() {
       if (deleteLinkError) throw deleteLinkError
       const { error: linkError } = await supabase.from('product_categories').insert({ product_id: productId, category_id: form.category_id })
       if (linkError) throw linkError
-      setForm(emptyProduct); setImageFile(null); setNotice('Produk berhasil disimpan.')
+      if (optionsText.trim()) {
+        const groups = optionsText.split('\\n').map(line => line.trim()).filter(Boolean).map(line => {
+          const splitAt = line.indexOf(':')
+          if (splitAt < 1) throw new Error('Format opsi: Nama opsi: Nilai 1, Nilai 2 | tambahan harga')
+          const name = line.slice(0, splitAt).trim()
+          const values = line.slice(splitAt + 1).split(',').map(item => item.trim()).filter(Boolean).map(item => {
+            const parts = item.split('|').map(part => part.trim())
+            const priceDelta = parts[1] ? Number(parts[1]) : 0
+            if (!parts[0] || !Number.isFinite(priceDelta)) throw new Error('Nilai opsi atau tambahan harga tidak valid.')
+            return { label: parts[0], value: slugify(parts[0]), price_delta: priceDelta }
+          })
+          if (!name || !values.length) throw new Error('Setiap opsi wajib memiliki minimal satu nilai.')
+          return { name, values }
+        })
+        const { data: oldGroups, error: oldError } = await supabase.from('product_options').select('id').eq('product_id', productId)
+        if (oldError) throw oldError
+        const oldIds = (oldGroups || []).map(group => group.id)
+        if (oldIds.length) {
+          const { error: valuesDeleteError } = await supabase.from('product_option_values').delete().in('option_id', oldIds)
+          if (valuesDeleteError) throw valuesDeleteError
+          const { error: groupsDeleteError } = await supabase.from('product_options').delete().in('id', oldIds)
+          if (groupsDeleteError) throw groupsDeleteError
+        }
+        for (const [index, group] of groups.entries()) {
+          const { data: created, error: createError } = await supabase.from('product_options').insert({ product_id: productId, name: group.name, option_type: 'select', is_required: true, sort_order: index }).select('id').single()
+          if (createError) throw createError
+          const { error: valueError } = await supabase.from('product_option_values').insert(group.values.map((value, valueIndex) => ({ option_id: created.id, ...value, sort_order: valueIndex, is_active: true })))
+          if (valueError) throw valueError
+        }
+      }
+      setForm(emptyProduct); setImageFile(null); setOptionsText(''); setNotice('Produk berhasil disimpan.')
       await load()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Produk gagal disimpan. Periksa kembali data dan izin database.')
@@ -165,6 +210,7 @@ export function AdminCatalog() {
           <label>Jenis stok<select value={form.stock_type} onChange={e => setForm({ ...form, stock_type: e.target.value as ProductForm['stock_type'] })}><option value="made_to_order">Dibuat sesuai pesanan</option><option value="unlimited">Tidak terbatas</option><option value="limited">Stok terbatas</option></select></label>
           <label className="admin-span-2">Deskripsi singkat<input value={form.short_description || ''} onChange={e => setForm({ ...form, short_description: e.target.value })}/></label>
           <label className="admin-span-2">Deskripsi lengkap<textarea rows={4} value={form.description || ''} onChange={e => setForm({ ...form, description: e.target.value })}/></label>
+          <label className="admin-span-2">Opsi / varian produk (satu opsi per baris)<textarea rows={4} value={optionsText} onChange={e => setOptionsText(e.target.value)} placeholder={'Ukuran: A4, A3 | 5000\\nBahan: Vinyl, Chromo'} /><small>Format: Nama opsi: Nilai 1, Nilai 2 | tambahan harga. Jika diisi, opsi lama akan diganti. Kosongkan bila tanpa opsi.</small></label>
           <label className="admin-span-2">Foto produk (JPG, PNG, WEBP, AVIF; maks. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e => setImageFile(e.target.files?.[0] || null)}/>{form.cover_image_path && !imageFile && <small>Foto tersimpan: {form.cover_image_path}</small>}</label>
           <label className="admin-check"><input type="checkbox" checked={form.is_featured} onChange={e => setForm({ ...form, is_featured: e.target.checked })}/> Tampilkan sebagai produk pilihan</label>
           <label className="admin-check"><input type="checkbox" checked={form.is_published} onChange={e => setForm({ ...form, is_published: e.target.checked })}/> Publikasikan produk</label>
