@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculateIndicativeLineTotal, products } from '../src/data'
+import { calculateIndicativeLineTotal, getProductPriceLabel, isProductOrderable, products } from '../src/data'
 
 describe('indicative product pricing', () => {
   it('treats sticker price as a price per 100 pieces, not per single piece', () => {
@@ -16,5 +16,25 @@ describe('indicative product pricing', () => {
   it('calculates banner estimate by square metre', () => {
     const banner = products.find(product => product.id === 'banner-flexi')!
     expect(calculateIndicativeLineTotal(banner, 2)).toBe(90000)
+  })
+})
+
+
+describe('database catalog state labels', () => {
+  it('never shows a numeric price for quote-only products', () => {
+    const quote = { ...products[0], price: 0, priceKnown: false, pricingType: 'quote' as const }
+    expect(getProductPriceLabel(quote)).toBe('Hubungi untuk harga')
+  })
+
+  it('shows fixed prices without a misleading starting-price prefix', () => {
+    const fixed = { ...products[0], price: 125000, priceKnown: true, pricingType: 'fixed' as const }
+    expect(getProductPriceLabel(fixed)).toContain('Rp')
+    expect(getProductPriceLabel(fixed)).not.toMatch(/^Mulai/)
+  })
+
+  it('blocks products that are coming soon or consultation-only', () => {
+    expect(isProductOrderable({ ...products[0], availability: 'coming_soon' })).toBe(false)
+    expect(isProductOrderable({ ...products[0], availability: 'whatsapp_only' })).toBe(false)
+    expect(isProductOrderable({ ...products[0], availability: 'available' })).toBe(true)
   })
 })
