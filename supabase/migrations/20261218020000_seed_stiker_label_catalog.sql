@@ -1,7 +1,6 @@
 -- Seed the first SDESAIN custom label catalog from the customer-provided catalog sheets.
 -- Prices and minimum production quantities are intentionally not invented.
--- Images are stored in the public product-images bucket under the paths below.
--- Upload the matching WebP files before enabling the products on the live site.
+-- Products remain drafts until the original catalog photos are uploaded and reviewed.
 
 with category as (
   select id from public.categories where slug = 'stiker-label' limit 1
@@ -13,24 +12,24 @@ with category as (
     ('Stiker Label Custom – Desain Label', 'stiker-label-desain-label',
      'Stiker label custom untuk identitas toko, kemasan, dan produk. Pilih salah satu dari 24 referensi desain label.',
      'Contoh desain pada katalog: S1 sampai S24. Pelanggan dapat memilih kode desain dan mengirim nama toko, kontak, serta materi yang ingin dicantumkan. Desain dapat disesuaikan. Harga dan spesifikasi cetak dikonfirmasi oleh admin.',
-     'quote', 'available', 'made_to_order', 1, null, 'catalog/stiker-label-custom.webp', true, true),
+     'quote', 'available', 'made_to_order', 1, null, null, true, false),
     ('Stiker Label Custom – Desain Koki', 'stiker-label-desain-koki',
      'Stiker label dengan pilihan ilustrasi karakter koki Sk1 sampai Sk20.',
      'Pilih kode karakter koki Sk1–Sk20 dari lembar katalog. Pelanggan dapat meminta perubahan gambar dan penyesuaian identitas toko. Harga dan spesifikasi cetak dikonfirmasi oleh admin.',
-     'quote', 'available', 'made_to_order', 1, null, 'catalog/desain-koki-sk1-sk20.webp', false, true),
+     'quote', 'available', 'made_to_order', 1, null, null, false, false),
     ('Stiker Label Custom – Desain Snack', 'stiker-label-desain-snack',
      'Stiker label untuk produk makanan dan camilan dengan 16 referensi ilustrasi.',
      'Pilih kode desain snack 01–16 dari lembar katalog. Nama desain mengikuti gambar referensi, termasuk varian makanan yang ditampilkan. Harga dan spesifikasi cetak dikonfirmasi oleh admin.',
-     'quote', 'available', 'made_to_order', 1, null, 'catalog/desain-snack-01-16.webp', false, true)
+     'quote', 'available', 'made_to_order', 1, null, null, false, false)
   on conflict (slug) do update set
     name = excluded.name,
     short_description = excluded.short_description,
     description = excluded.description,
     pricing_type = 'quote',
     starting_price = null,
-    cover_image_path = excluded.cover_image_path,
+    cover_image_path = coalesce(public.products.cover_image_path, excluded.cover_image_path),
     is_featured = excluded.is_featured,
-    is_published = true,
+    is_published = false,
     updated_at = now()
   returning id, slug
 ), linked as (
