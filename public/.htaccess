@@ -12,7 +12,7 @@ RewriteRule ^ - [L]
 RewriteRule ^ index.html [L]
 
 <IfModule mod_headers.c>
-  <FilesMatch "\\.(js|css|webp|png|jpe?g|svg|woff2?)$">
+  <FilesMatch "\.(js|css|webp|png|jpe?g|svg|woff2?)$">
     Header set X-Content-Type-Options "nosniff"
   </FilesMatch>
 </IfModule>
