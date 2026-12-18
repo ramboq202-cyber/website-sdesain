@@ -1,0 +1,18 @@
+# SDESAIN Percetakan — Apache/cPanel SPA fallback
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# Preserve real files and directories (assets, images, scripts, stylesheets).
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Send application routes to the Vite entry point.
+RewriteRule ^ index.html [L]
+
+<IfModule mod_headers.c>
+  <FilesMatch "\\.(js|css|webp|png|jpe?g|svg|woff2?)$">
+    Header set X-Content-Type-Options "nosniff"
+  </FilesMatch>
+</IfModule>
