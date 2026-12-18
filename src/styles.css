@@ -120,3 +120,19 @@
 .admin-module-grid>button{display:grid;gap:9px;text-align:left;background:white;border:1px solid #dfeaf0;border-radius:13px;padding:18px;color:inherit}
 .admin-module-grid>button:hover{border-color:#2de2e6;box-shadow:0 10px 25px #0b244012}
 @media(max-width:760px){.admin-catalog-head{align-items:flex-start}.admin-editor,.admin-data-table{padding:14px}.admin-form-grid{grid-template-columns:1fr}.admin-form-grid .admin-span-2{grid-column:auto}.admin-catalog-head h2{font-size:21px}}
+
+/* Admin order management */
+.admin-orders{max-width:1120px;margin:0 auto}
+.admin-order-card{display:grid;gap:14px}
+.admin-order-heading,.admin-order-total{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-order-heading>div,.admin-order-customer{display:grid;gap:4px}
+.admin-order-heading b{font-size:14px;color:#142344}
+.admin-order-heading small,.admin-order-customer span{font-size:10px;color:#718098}
+.admin-order-status{padding:6px 10px;border-radius:20px;background:#e8fbfc;color:#087f8b;font-size:10px;font-weight:800}
+.admin-order-items{display:grid;gap:8px;padding:12px;background:#f7fafc;border-radius:10px}
+.admin-order-items>div{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#40516e}
+.admin-order-total{padding-top:10px;border-top:1px solid #e7edf3;font-size:11px;color:#52627a}
+.admin-order-total b{font-size:13px;color:#0b1028}
+.admin-order-card>p{font-size:11px;color:#52627a;margin:0}
+.admin-order-card>.admin-primary{justify-self:start}
+@media(max-width:600px){.admin-order-heading,.admin-order-total{align-items:flex-start;flex-direction:column}.admin-order-items>div{flex-direction:column;gap:3px}}
