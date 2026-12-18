@@ -1,6 +1,6 @@
 export type Product = {
   id: string; name: string; category: string; price: number; priceKnown?: boolean; pricingType?: 'fixed' | 'calculator' | 'quote'; availability?: 'available' | 'unavailable' | 'coming_soon' | 'whatsapp_only'; unit: string; description: string;
-  image: string; badge?: string; options: { label: string; values: string[] }[]; minOrder: number; pricingQuantity: number; quantityUnit: string;
+  image: string; badge?: string; options: { label: string; values: string[]; priceDeltas?: Record<string, number> }[]; minOrder: number; pricingQuantity: number; quantityUnit: string;
 }
 export const categories = [
   { name: 'Stiker & Label', icon: '✳', description: 'Identitas produk yang menempel kuat.' },
@@ -20,7 +20,10 @@ export const products: Product[] = [
   { id:'agenda-custom', name:'Buku & Agenda Custom', category:'Buku & Agenda', price:28000, unit:'pcs', description:'Agenda custom untuk kebutuhan kantor, sekolah, dan merchandise perusahaan.', image:'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85', minOrder:50, pricingQuantity:1, quantityUnit:'pcs', options:[{label:'Ukuran',values:['A5','B5','A4']},{label:'Cover',values:['Soft Cover','Hard Cover']}] },
   { id:'mug-custom', name:'Mug Custom', category:'Merchandise', price:35000, unit:'pcs', description:'Merchandise personal maupun perusahaan dengan desain pilihan Anda.', image:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85', minOrder:12, pricingQuantity:1, quantityUnit:'pcs', options:[{label:'Warna',values:['Putih','Handle warna']},{label:'Cetak',values:['Satu sisi','Dua sisi']}] },
 ]
-export const calculateIndicativeLineTotal = (product: Product, quantity: number) => Math.round((Math.max(0, quantity) / product.pricingQuantity) * product.price)
+export const calculateIndicativeLineTotal = (product: Product, quantity: number, variant: Record<string, string> = {}) => {
+  const adjustment = product.options.reduce((total, option) => total + (option.priceDeltas?.[variant[option.label]] || 0), 0)
+  return Math.round((Math.max(0, quantity) / product.pricingQuantity) * Math.max(0, product.price + adjustment))
+}
 export const formatRupiah = (value:number) => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value)
 
 
