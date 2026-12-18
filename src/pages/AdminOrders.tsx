@@ -104,9 +104,9 @@ export function AdminOrders() {
             <span className="admin-order-status">{statusLabels[order.status] || order.status}</span>
           </div>
           <div className="admin-order-customer"><b>{order.customer_name}</b><span>{order.customer_phone}</span>{order.customer_email && <span>{order.customer_email}</span>}</div>
-          <div className="admin-order-items">{orderItems.map(item => <div key={item.id}><span>{item.product_name_snapshot} × {item.quantity}{item.variant_name_snapshot ? ' · ' + item.variant_name_snapshot : ''}</span><b>{formatRupiah(Number(item.line_total))}</b></div>)}</div>
+          <div className="admin-order-items">{orderItems.map(item => <div key={item.id}><span>{item.product_name_snapshot} × {item.quantity}{item.variant_name_snapshot ? ' · ' + item.variant_name_snapshot : ''}</span><b>{Number(item.line_total) > 0 ? formatRupiah(Number(item.line_total)) : 'Harga dikonfirmasi admin'}</b></div>)}</div>
           {order.customer_notes && <p><b>Catatan pelanggan:</b> {order.customer_notes}</p>}
-          <div className="admin-order-total"><span>Status pembayaran: {order.payment_status}</span><b>Total: {formatRupiah(Number(order.total))}</b></div>
+          <div className="admin-order-total"><span>Status pembayaran: {order.payment_status}</span><b>{Number(order.total) > 0 ? 'Total: ' + formatRupiah(Number(order.total)) : 'Menunggu konfirmasi harga'}</b></div>
           <div className="admin-form-grid">
             <label>Status pesanan<select value={draft.status} onChange={event => setDrafts(current => ({ ...current, [order.id]: { ...draft, status: event.target.value as OrderStatus } }))}>{statuses.map(status => <option key={status} value={status}>{statusLabels[status]}</option>)}</select></label>
             <label>Catatan internal admin<textarea rows={2} maxLength={2000} value={draft.admin_notes} onChange={event => setDrafts(current => ({ ...current, [order.id]: { ...draft, admin_notes: event.target.value } }))} placeholder="Catatan untuk tim SDESAIN (tidak ditampilkan ke pelanggan)"/></label>
