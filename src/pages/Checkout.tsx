@@ -4,7 +4,7 @@ import { ArrowLeft, MessageCircle, ShoppingBag } from 'lucide-react'
 import { calculateIndicativeLineTotal, formatRupiah } from '../data'
 import { useShop } from '../store'
 
-const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined || '').replace(/\\D/g, '')
+const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined || '').replace(/\D/g, '')
 
 export function Checkout() {
   const { cart } = useShop()
