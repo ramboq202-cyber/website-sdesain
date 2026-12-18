@@ -2,7 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const cors = {
-  "Access-Control-Allow-Origin": Deno.env.get("ALLOWED_ORIGIN") ?? "*",
+  "Access-Control-Allow-Origin": Deno.env.get("ALLOWED_ORIGIN") ?? "null",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Content-Type": "application/json",
@@ -13,6 +13,11 @@ function reply(status: number, body: Record<string, unknown>) {
 }
 
 Deno.serve(async (req: Request) => {
+  const allowedOrigin = Deno.env.get("ALLOWED_ORIGIN");
+  const requestOrigin = req.headers.get("Origin");
+  if (!allowedOrigin || !requestOrigin || requestOrigin !== allowedOrigin) {
+    return reply(403, { error: "Asal permintaan tidak diizinkan." });
+  }
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return reply(405, { error: "Metode tidak diizinkan." });
 
