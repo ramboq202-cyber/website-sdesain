@@ -38,7 +38,6 @@ const statuses = Object.keys(statusLabels) as OrderStatus[]
 export function AdminOrders() {
   const [orders, setOrders] = useState<OrderRow[]>([])
   const [items, setItems] = useState<ItemRow[]>([])
-  const [selected, setSelected] = useState<string | null>(null)
   const [drafts, setDrafts] = useState<Record<string, { status: OrderStatus; admin_notes: string }>>({})
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState<string | null>(null)
