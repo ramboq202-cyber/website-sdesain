@@ -1,5 +1,5 @@
 export type Product = {
-  id: string; name: string; category: string; price: number; priceKnown?: boolean; unit: string; description: string;
+  id: string; name: string; category: string; price: number; priceKnown?: boolean; pricingType?: 'fixed' | 'calculator' | 'quote'; availability?: 'available' | 'unavailable' | 'coming_soon' | 'whatsapp_only'; unit: string; description: string;
   image: string; badge?: string; options: { label: string; values: string[] }[]; minOrder: number; pricingQuantity: number; quantityUnit: string;
 }
 export const categories = [
@@ -22,3 +22,13 @@ export const products: Product[] = [
 ]
 export const calculateIndicativeLineTotal = (product: Product, quantity: number) => Math.round((Math.max(0, quantity) / product.pricingQuantity) * product.price)
 export const formatRupiah = (value:number) => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value)
+
+
+export const getProductPriceLabel = (product: Product) => {
+  if (product.priceKnown === false || product.pricingType === 'quote') return 'Hubungi untuk harga'
+  return product.pricingType === 'fixed'
+    ? formatRupiah(product.price)
+    : `Mulai ${formatRupiah(product.price)}`
+}
+
+export const isProductOrderable = (product: Product) => (product.availability || 'available') === 'available'
