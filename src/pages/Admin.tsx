@@ -6,6 +6,7 @@ import {
 import { Link } from 'react-router-dom'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 import { AdminCatalog } from './AdminCatalog'
+import { AdminOrders } from './AdminOrders'
 
 type AdminAccess = 'checking' | 'allowed' | 'denied'
 type AdminRecord = { role: string; is_active: boolean }
@@ -29,7 +30,7 @@ export function Admin() {
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
-  const [section, setSection] = useState<'dashboard' | 'catalog'>('dashboard')
+  const [section, setSection] = useState<'dashboard' | 'catalog' | 'orders'>('dashboard')
 
   useEffect(() => {
     if (!supabase || !isSupabaseConfigured) {
@@ -173,7 +174,7 @@ export function Admin() {
       <aside className="admin-sidebar">
         <div className="admin-brand"><b>SDESAIN<small>ADMIN PANEL</small></b></div>
         {items.map(([Icon, label], index) => (
-          <button className={(index === 0 && section === 'dashboard') || (index === 1 && section === 'catalog') ? 'active' : ''} key={label} type="button" disabled={index > 1} onClick={() => { if (index === 0) setSection('dashboard'); if (index === 1) setSection('catalog') }}>
+          <button className={(index === 0 && section === 'dashboard') || (index === 1 && section === 'catalog') || (index === 2 && section === 'orders') ? 'active' : ''} key={label} type="button" disabled={index > 2} onClick={() => { if (index === 0) setSection('dashboard'); if (index === 1) setSection('catalog'); if (index === 2) setSection('orders') }}>
             <Icon size={17} />{label}
           </button>
         ))}
@@ -184,7 +185,7 @@ export function Admin() {
           <span>Dashboard Admin</span>
           <button className="admin-signout" onClick={handleSignOut} disabled={busy}><LogOut size={15} /> Keluar</button>
         </div>
-        {section === 'catalog' ? <AdminCatalog /> : <>
+        {section === 'catalog' ? <AdminCatalog /> : section === 'orders' ? <AdminOrders /> : <>
           <div className="admin-welcome">
             <span className="eyebrow">CONTROL CENTER</span>
             <h1>Dashboard Admin</h1>
@@ -196,7 +197,7 @@ export function Admin() {
           </div>
           <div className="admin-module-grid">
             <button type="button" onClick={() => setSection('catalog')}><Package /><b>Produk & Kategori</b><span>Tambah, edit, publikasikan, dan kelola foto produk.</span></button>
-            <div><ShoppingCart /><b>Pesanan</b><span>Belum diaktifkan. Checkout online belum menerima pembayaran.</span></div>
+            <button type="button" onClick={() => setSection('orders')}><ShoppingCart /><b>Pesanan</b><span>Lihat permintaan yang sudah masuk dan perbarui status penanganannya.</span></button>
             <div><FileText /><b>Konten Website</b><span>Halaman dan blog belum diaktifkan.</span></div>
           </div>
         </>}
