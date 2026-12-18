@@ -38,3 +38,20 @@ describe('database catalog state labels', () => {
     expect(isProductOrderable({ ...products[0], availability: 'available' })).toBe(true)
   })
 })
+
+
+describe('selected product option pricing', () => {
+  it('adds selected option price adjustments to the unit price before quantity calculation', () => {
+    const product = {
+      ...products[0],
+      price: 1000,
+      pricingQuantity: 1,
+      options: [
+        { label: 'Bahan', values: ['Vinyl', 'Transparan'], priceDeltas: { Vinyl: 0, Transparan: 500 } },
+        { label: 'Finishing', values: ['Doff', 'Glossy'], priceDeltas: { Doff: 0, Glossy: 250 } },
+      ],
+    }
+    expect(calculateIndicativeLineTotal(product, 2, { Bahan: 'Transparan', Finishing: 'Glossy' })).toBe(3500)
+    expect(calculateIndicativeLineTotal(product, 2, { Bahan: 'Vinyl', Finishing: 'Doff' })).toBe(2000)
+  })
+})
