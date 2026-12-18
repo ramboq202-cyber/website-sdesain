@@ -44,6 +44,16 @@ begin
   v_order_id := gen_random_uuid();
   v_order_number := 'SD-' || to_char(clock_timestamp() at time zone 'Asia/Jakarta', 'YYMMDDHH24MISS') || '-' || upper(substr(replace(v_order_id::text,'-',''),1,6));
 
+  insert into public.orders(
+    id,order_number,customer_name,customer_phone,customer_email,customer_notes,
+    status,payment_status,fulfillment_type,shipping_address,shipping_cost,
+    subtotal,discount_total,total,currency
+  ) values (
+    v_order_id,v_order_number,trim(p_customer_name),regexp_replace(trim(p_customer_phone),'[^0-9+]', '', 'g'),
+    nullif(trim(coalesce(p_customer_email,'')),''),nullif(trim(coalesce(p_customer_notes,'')),''),
+    'admin_review','unpaid','courier','{}'::jsonb,0,0,0,0,'IDR'
+  );
+
   for v_item in select value from jsonb_array_elements(p_items)
   loop
     if coalesce(v_item->>'product_id','') = '' then raise exception 'Produk tidak valid'; end if;
@@ -104,15 +114,7 @@ begin
     );
   end loop;
 
-  insert into public.orders(
-    id,order_number,customer_name,customer_phone,customer_email,customer_notes,
-    status,payment_status,fulfillment_type,shipping_address,shipping_cost,
-    subtotal,discount_total,total,currency
-  ) values (
-    v_order_id,v_order_number,trim(p_customer_name),regexp_replace(trim(p_customer_phone),'[^0-9+]', '', 'g'),
-    nullif(trim(coalesce(p_customer_email,'')),''),nullif(trim(coalesce(p_customer_notes,'')),''),
-    'admin_review','unpaid','courier','{}'::jsonb,0,v_subtotal,0,v_subtotal,'IDR'
-  );
+  update public.orders set subtotal=v_subtotal,total=v_subtotal,updated_at=now() where id=v_order_id;
   return query select v_order_id,v_order_number,v_subtotal;
 end;
 $$;
