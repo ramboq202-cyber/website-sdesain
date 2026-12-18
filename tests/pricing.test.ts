@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculateIndicativeLineTotal, getProductPriceLabel, isProductOrderable, products } from '../src/data'
+import { calculateIndicativeLineTotal, getProductPriceLabel, isProductOrderable, products, type Product } from '../src/data'
 
 describe('indicative product pricing', () => {
   it('treats sticker price as a price per 100 pieces, not per single piece', () => {
@@ -42,7 +42,7 @@ describe('database catalog state labels', () => {
 
 describe('selected product option pricing', () => {
   it('adds selected option price adjustments to the unit price before quantity calculation', () => {
-    const product = {
+    const product: Product = {
       ...products[0],
       price: 1000,
       pricingQuantity: 1,
