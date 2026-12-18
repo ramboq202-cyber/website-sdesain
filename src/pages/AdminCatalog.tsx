@@ -73,7 +73,7 @@ export function AdminCatalog() {
         setOptionsText(groups.map(group => {
           const entries = (values || []).filter(value => value.option_id === group.id).map(value => Number(value.price_delta) ? value.label + ' | ' + Number(value.price_delta) : value.label)
           return group.name + ': ' + entries.join(', ')
-        }).join('\\n'))
+        }).join('\n'))
       })
     }
     setTab('products')
@@ -121,7 +121,7 @@ export function AdminCatalog() {
       const { error: linkError } = await supabase.from('product_categories').insert({ product_id: productId, category_id: form.category_id })
       if (linkError) throw linkError
       if (optionsText.trim()) {
-        const groups = optionsText.split('\\n').map(line => line.trim()).filter(Boolean).map(line => {
+        const groups = optionsText.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
           const splitAt = line.indexOf(':')
           if (splitAt < 1) throw new Error('Format opsi: Nama opsi: Nilai 1, Nilai 2 | tambahan harga')
           const name = line.slice(0, splitAt).trim()
@@ -210,7 +210,7 @@ export function AdminCatalog() {
           <label>Jenis stok<select value={form.stock_type} onChange={e => setForm({ ...form, stock_type: e.target.value as ProductForm['stock_type'] })}><option value="made_to_order">Dibuat sesuai pesanan</option><option value="unlimited">Tidak terbatas</option><option value="limited">Stok terbatas</option></select></label>
           <label className="admin-span-2">Deskripsi singkat<input value={form.short_description || ''} onChange={e => setForm({ ...form, short_description: e.target.value })}/></label>
           <label className="admin-span-2">Deskripsi lengkap<textarea rows={4} value={form.description || ''} onChange={e => setForm({ ...form, description: e.target.value })}/></label>
-          <label className="admin-span-2">Opsi / varian produk (satu opsi per baris)<textarea rows={4} value={optionsText} onChange={e => setOptionsText(e.target.value)} placeholder={'Ukuran: A4, A3 | 5000\\nBahan: Vinyl, Chromo'} /><small>Format: Nama opsi: Nilai 1, Nilai 2 | tambahan harga. Jika diisi, opsi lama akan diganti. Kosongkan bila tanpa opsi.</small></label>
+          <label className="admin-span-2">Opsi / varian produk (satu opsi per baris)<textarea rows={4} value={optionsText} onChange={e => setOptionsText(e.target.value)} placeholder={'Ukuran: A4, A3 | 5000\nBahan: Vinyl, Chromo'} /><small>Format: Nama opsi: Nilai 1, Nilai 2 | tambahan harga. Jika diisi, opsi lama akan diganti. Kosongkan bila tanpa opsi.</small></label>
           <label className="admin-span-2">Foto produk (JPG, PNG, WEBP, AVIF; maks. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e => setImageFile(e.target.files?.[0] || null)}/>{form.cover_image_path && !imageFile && <small>Foto tersimpan: {form.cover_image_path}</small>}</label>
           <label className="admin-check"><input type="checkbox" checked={form.is_featured} onChange={e => setForm({ ...form, is_featured: e.target.checked })}/> Tampilkan sebagai produk pilihan</label>
           <label className="admin-check"><input type="checkbox" checked={form.is_published} onChange={e => setForm({ ...form, is_published: e.target.checked })}/> Publikasikan produk</label>
