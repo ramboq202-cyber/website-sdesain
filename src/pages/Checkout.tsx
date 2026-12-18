@@ -82,8 +82,10 @@ export function Checkout() {
     setSubmitting(true)
 
     let orderNumber = ''
+    const whatsappWindow = window.open('about:blank', '_blank')
     if (onlineCheckoutEnabled) {
       if (!captchaToken) {
+        whatsappWindow?.close()
         setSubmitting(false)
         setError('Selesaikan verifikasi keamanan terlebih dahulu.')
         return
@@ -101,6 +103,7 @@ export function Checkout() {
         },
       })
       if (checkoutError || !data?.orderNumber) {
+        whatsappWindow?.close()
         setSubmitting(false)
         setError(data?.error || 'Pesanan gagal disimpan. Silakan coba lagi atau lanjutkan melalui WhatsApp.')
         return
@@ -129,7 +132,9 @@ export function Checkout() {
       hasQuote ? 'Mohon informasikan penawaran harga untuk produk terkait.' : 'Mohon konfirmasi harga final, spesifikasi, dan ongkir.',
       'Catatan: harga yang tercantum masih berupa estimasi, bukan tagihan.'
     ].filter(Boolean).join('\\n')
-    window.open('https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer')
+    const whatsappUrl = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message)
+    if (whatsappWindow) whatsappWindow.location.href = whatsappUrl
+    else window.location.href = whatsappUrl
     setSubmitting(false)
   }
 
