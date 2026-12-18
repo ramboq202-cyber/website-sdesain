@@ -20,7 +20,7 @@ declare global {
   }
 }
 
-const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined || '6285721779589').replace(/\\D/g, '')
+const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined || '6285721779589').replace(/\D/g, '')
 const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined
 const onlineCheckoutEnabled = Boolean(turnstileSiteKey && isSupabaseConfigured && supabase)
 
@@ -115,7 +115,7 @@ export function Checkout() {
     const lines = cart.map((item, index) => {
       const choices = Object.entries(item.variant).map(([key, value]) => key + ': ' + value).join(', ')
       const price = item.product.priceKnown === false ? 'Perlu penawaran' : formatRupiah(calculateIndicativeLineTotal(item.product, item.quantity, item.variant)) + ' (estimasi)'
-      return (index + 1) + '. ' + item.product.name + '\\n   ' + choices + '\\n   Jumlah: ' + item.quantity + ' ' + item.product.quantityUnit + '\\n   Subtotal: ' + price
+      return (index + 1) + '. ' + item.product.name + '\n   ' + choices + '\n   Jumlah: ' + item.quantity + ' ' + item.product.quantityUnit + '\n   Subtotal: ' + price
     })
     const hasQuote = cart.some(item => item.product.priceKnown === false)
     const message = [
@@ -131,7 +131,7 @@ export function Checkout() {
       '',
       hasQuote ? 'Mohon informasikan penawaran harga untuk produk terkait.' : 'Mohon konfirmasi harga final, spesifikasi, dan ongkir.',
       'Catatan: harga yang tercantum masih berupa estimasi, bukan tagihan.'
-    ].filter(Boolean).join('\\n')
+    ].filter(Boolean).join('\n')
     const whatsappUrl = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message)
     if (whatsappWindow) whatsappWindow.location.href = whatsappUrl
     else window.location.href = whatsappUrl
