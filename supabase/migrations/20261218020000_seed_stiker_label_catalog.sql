@@ -61,7 +61,7 @@ select po.id, x.label, lower(regexp_replace(x.label, '[^a-zA-Z0-9]+', '-', 'g'))
 from public.product_options po
 join public.products p on p.id = po.product_id
 cross join lateral (
-  select 'S' || lpad(n::text, 0, '0') as label, n as sort_order
+  select 'S' || n::text as label, n as sort_order
   from generate_series(1,24) n where p.slug = 'stiker-label-desain-label'
   union all
   select 'Sk' || n::text, n from generate_series(1,20) n where p.slug = 'stiker-label-desain-koki'
