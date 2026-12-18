@@ -10,7 +10,7 @@ type DbProduct = {
 }
 type DbCategory = { id: string; name: string; description: string | null }
 type DbOption = { id: string; product_id: string; name: string; sort_order: number }
-type DbOptionValue = { option_id: string; label: string; value: string; sort_order: number }
+type DbOptionValue = { option_id: string; label: string; value: string; price_delta: number | null; sort_order: number }
 
 const categoryIcons: Record<string, string> = {
   'Stiker & Label': '✳', 'Kemasan & Packaging': '▧', 'Kartu Nama': '▤',
@@ -35,7 +35,7 @@ export function useCatalog() {
         supabase!.from('categories').select('id,name,description').eq('is_active', true).order('sort_order').order('name'),
         supabase!.from('product_categories').select('product_id,category_id'),
         supabase!.from('product_options').select('id,product_id,name,sort_order').order('sort_order'),
-        supabase!.from('product_option_values').select('option_id,label,value,sort_order').eq('is_active', true).order('sort_order'),
+        supabase!.from('product_option_values').select('option_id,label,value,price_delta,sort_order').eq('is_active', true).order('sort_order'),
       ])
       if (!active) return
       const failure = productResult.error || categoryResult.error || linkResult.error || optionResult.error || valueResult.error
@@ -58,10 +58,15 @@ export function useCatalog() {
         list.push(value as DbOptionValue)
         valuesByOption.set(value.option_id, list)
       }
-      const optionsByProduct = new Map<string, { label: string; values: string[] }[]>()
+      const optionsByProduct = new Map<string, { label: string; values: string[]; priceDeltas: Record<string, number> }[]>()
       for (const option of (optionResult.data || []) as DbOption[]) {
         const list = optionsByProduct.get(option.product_id) || []
-        list.push({ label: option.name, values: (valuesByOption.get(option.id) || []).map(v => v.label || v.value) })
+        const optionValues = valuesByOption.get(option.id) || []
+        list.push({
+          label: option.name,
+          values: optionValues.map(v => v.label || v.value),
+          priceDeltas: Object.fromEntries(optionValues.map(v => [v.label || v.value, Number(v.price_delta || 0)])),
+        })
         optionsByProduct.set(option.product_id, list)
       }
       const mapped: Product[] = (productResult.data || []).map((row: DbProduct) => {
