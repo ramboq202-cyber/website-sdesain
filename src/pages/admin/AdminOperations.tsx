@@ -3,12 +3,13 @@ import { Plus, RefreshCw, Save, Trash2 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import {
   defaultSiteSettings, invalidateSettingsCache,
-  type BankAccount, type PaymentInstructionsConfig, type ShippingConfig,
+  type BankAccount, type ContactConfig, type PaymentInstructionsConfig, type ShippingConfig,
 } from '../../lib/settings'
 
 export function AdminOperations() {
   const [tab, setTab] = useState<'payments' | 'shipping'>('payments')
   const [payCfg, setPayCfg] = useState<PaymentInstructionsConfig>(defaultSiteSettings.payment_instructions_public)
+  const [contactCfg, setContactCfg] = useState<ContactConfig>(defaultSiteSettings.contact_public)
   const [shipCfg, setShipCfg] = useState<ShippingConfig>(defaultSiteSettings.shipping_config)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -21,7 +22,7 @@ export function AdminOperations() {
     const { data, error: err } = await supabase
       .from('system_settings')
       .select('key,value')
-      .in('key', ['payment_instructions_public', 'shipping_config'])
+      .in('key', ['payment_instructions_public', 'shipping_config', 'contact_public'])
     if (err) setError('Gagal memuat konfigurasi pembayaran & pengiriman.')
     else {
       for (const row of data || []) {
@@ -30,6 +31,9 @@ export function AdminOperations() {
         }
         if (row.key === 'shipping_config' && row.value) {
           setShipCfg({ ...defaultSiteSettings.shipping_config, ...(row.value as Partial<ShippingConfig>) })
+        }
+        if (row.key === 'contact_public' && row.value) {
+          setContactCfg({ ...defaultSiteSettings.contact_public, ...(row.value as Partial<ContactConfig>) })
         }
       }
     }
@@ -73,6 +77,7 @@ export function AdminOperations() {
       <div className="admin-catalog-tabs">
         <button className={tab === 'payments' ? 'active' : ''} onClick={() => setTab('payments')}>Pembayaran</button>
         <button className={tab === 'shipping' ? 'active' : ''} onClick={() => setTab('shipping')}>Pengiriman</button>
+        <button className={tab === 'contact' ? 'active' : ''} onClick={() => setTab('contact')}>WhatsApp &amp; Kontak</button>
       </div>
       {notice && <p className="admin-success" role="status">{notice}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
@@ -107,7 +112,7 @@ export function AdminOperations() {
             </button>
           </div>
         </div>
-      ) : (
+      ) : tab === 'shipping' ? (
         <div className="admin-editor">
           <div className="admin-editor-title">
             <h3>Metode Pengiriman</h3>
@@ -127,6 +132,22 @@ export function AdminOperations() {
           <div className="admin-editor-actions">
             <button type="button" className="btn btn-primary" disabled={saving} onClick={() => void saveSetting('shipping_config', shipCfg)}>
               <Save size={15} /> Simpan Pengiriman
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="admin-editor">
+          <h3>Nomor WhatsApp &amp; Kontak Resmi</h3>
+          <p>Pengaturan ini memakai sumber data <code>contact_public</code> yang sama dengan CMS, sehingga nomor WhatsApp di seluruh website tetap konsisten.</p>
+          <div className="admin-form-grid">
+            <label className="admin-span-2">Nomor WhatsApp resmi<input type="tel" value={contactCfg.whatsapp_number} onChange={e => setContactCfg({ ...contactCfg, whatsapp_number: e.target.value })} placeholder="Contoh: 62812xxxxxxxx" /></label>
+            <label>Telepon<input value={contactCfg.phone} onChange={e => setContactCfg({ ...contactCfg, phone: e.target.value })} /></label>
+            <label>Email resmi<input type="email" value={contactCfg.email} onChange={e => setContactCfg({ ...contactCfg, email: e.target.value })} /></label>
+          </div>
+          <p className="demo-disclaimer">Gunakan format kode negara, misalnya 62812xxxxxxxx. Perubahan nomor akan digunakan oleh tombol WhatsApp dan checkout setelah pengaturan dimuat ulang.</p>
+          <div className="admin-editor-actions">
+            <button type="button" className="btn btn-primary" disabled={saving} onClick={() => void saveSetting('contact_public', contactCfg)}> 
+              <Save size={15} /> Simpan Kontak &amp; WhatsApp
             </button>
           </div>
         </div>
