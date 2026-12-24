@@ -110,24 +110,55 @@ export function Admin() {
 
   const loadMetrics = useCallback(async () => {
     if (!supabase || access !== 'allowed') return
-    const [ordersRes, productsRes] = await Promise.all([
-      supabase.from('orders').select('id,order_number,customer_name,status,payment_status,total,created_at').order('created_at', { ascending: false }).limit(200),
-      supabase.from('products').select('id', { count: 'exact', head: true }),
-    ])
-    if (ordersRes.error || productsRes.error) {
-      setMetricsError('Sebagian metrik gagal dimuat dari database. Periksa izin akses admin.')
-    } else {
-      setMetricsError('')
+    const productsRes = await supabase.from('products').select('id', { count: 'exact', head: true })
+    if (productsRes.error) {
+      setMetricsError('Metrik produk gagal dimuat. Periksa izin akses admin.')
+      return
     }
-    const rows = ordersRes.data || []
+
+    // Read all orders in bounded pages so the dashboard does not silently stop at 200 rows.
+    const pageSize = 1000
+    let offset = 0
+    let totalOrders = 0
+    let revenueVerified = 0
+    let pendingPayments = 0
+    let inProduction = 0
+    let completedOrders = 0
+    let recentOrders: DashboardMetrics['recentOrders'] = []
+
+    while (true) {
+      const { data: rows, error: ordersError } = await supabase
+        .from('orders')
+        .select('id,order_number,customer_name,status,payment_status,total,created_at')
+        .order('created_at', { ascending: false })
+        .range(offset, offset + pageSize - 1)
+
+      if (ordersError) {
+        setMetricsError('Metrik pesanan gagal dimuat lengkap. Periksa izin akses admin dan coba muat ulang.')
+        return
+      }
+
+      const page = rows || []
+      if (offset === 0) recentOrders = page.slice(0, 6)
+      totalOrders += page.length
+      revenueVerified += page.filter(r => r.payment_status === 'paid').reduce((sum, r) => sum + Number(r.total || 0), 0)
+      pendingPayments += page.filter(r => r.payment_status === 'unpaid' || r.payment_status === 'pending_verification').length
+      inProduction += page.filter(r => r.status === 'production_queue' || r.status === 'in_production').length
+      completedOrders += page.filter(r => r.status === 'completed').length
+
+      if (page.length < pageSize) break
+      offset += pageSize
+    }
+
+    setMetricsError('')
     setMetrics({
-      revenueVerified: rows.filter(r => r.payment_status === 'paid').reduce((sum, r) => sum + Number(r.total || 0), 0),
-      totalOrders: rows.length,
-      pendingPayments: rows.filter(r => r.payment_status === 'unpaid' || r.payment_status === 'pending_verification').length,
-      inProduction: rows.filter(r => r.status === 'production_queue' || r.status === 'in_production').length,
-      completedOrders: rows.filter(r => r.status === 'completed').length,
+      revenueVerified,
+      totalOrders,
+      pendingPayments,
+      inProduction,
+      completedOrders,
       productsCount: productsRes.count || 0,
-      recentOrders: rows.slice(0, 6),
+      recentOrders,
     })
   }, [access])
 
