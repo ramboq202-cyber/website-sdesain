@@ -7,7 +7,7 @@ import {
 } from '../../lib/settings'
 
 export function AdminOperations() {
-  const [tab, setTab] = useState<'payments' | 'shipping'>('payments')
+  const [tab, setTab] = useState<'payments' | 'shipping' | 'contact'>('payments')
   const [payCfg, setPayCfg] = useState<PaymentInstructionsConfig>(defaultSiteSettings.payment_instructions_public)
   const [contactCfg, setContactCfg] = useState<ContactConfig>(defaultSiteSettings.contact_public)
   const [shipCfg, setShipCfg] = useState<ShippingConfig>(defaultSiteSettings.shipping_config)
