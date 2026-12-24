@@ -1,0 +1,466 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#10183d;background:#f4feff;--navy:#0b1028;--blue:#1e2a78;--cyan:#2de2e6;--soft:#b7f7f8;--ice:#f4feff;--muted:#69738f;--line:#e3edf4;--shadow:0 16px 40px rgba(23,56,104,.09)}*{box-sizing:border-box}body{margin:0;min-width:320px}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.announcement{height:30px;background:#0b1028;color:#e9ffff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px}.announcement span{color:#2de2e6}.site-header{background:#ffffffed;border-bottom:1px solid #e5f0f6;position:sticky;top:0;z-index:30;backdrop-filter:blur(16px)}.header-inner{max-width:1280px;height:76px;margin:auto;padding:0 24px;display:flex;align-items:center;gap:26px}.brand{display:flex;align-items:center;gap:8px;flex-shrink:0}.brand-mark{font-size:52px;line-height:.8;font-weight:900;font-style:italic;color:#159fc7;letter-spacing:-8px;padding-right:8px;text-shadow:2px 2px 0 #2de2e6}.brand-name{font-weight:900;font-size:21px;line-height:1;color:#101526}.brand-name small{display:block;font-size:12px;letter-spacing:2px;margin-top:4px}.brand i{height:30px;width:1px;background:#d7e4ec;margin:0 4px}.brand-tagline{font-size:12px;line-height:1.45;color:#55617c}.nav-links{display:flex;align-items:center;justify-content:center;gap:19px;flex:1}.nav-links a{font-size:14px;font-weight:700;color:#26314d;display:flex;align-items:center;gap:3px;white-space:nowrap}.nav-links a.active,.nav-links a:hover{color:#078bb5}.header-actions{display:flex;align-items:center;gap:14px}.header-actions a{position:relative;color:#182344}.header-actions svg{width:18px;height:18px}.action-count em{position:absolute;right:-8px;top:-8px;background:#14b5d1;color:white;border-radius:20px;font-size:12px;font-style:normal;min-width:15px;height:15px;text-align:center;line-height:15px}.mobile-menu{display:none;border:0;background:transparent}.wrap{max-width:1280px;margin:0 auto;padding-left:24px;padding-right:24px}.hero{margin-top:20px;min-height:405px;border:1px solid #ccecf5;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;background:radial-gradient(circle at 82% 15%,#d4fbff 0,transparent 33%),linear-gradient(112deg,#f9ffff,#e8f8ff 52%,#d9f4ff);box-shadow:var(--shadow);position:relative}.hero:after{content:'';position:absolute;right:-130px;bottom:-190px;width:520px;height:330px;border:30px solid #2de2e647;border-radius:50%;transform:rotate(-25deg)}.hero-copy{padding:46px 0 42px 48px;position:relative;z-index:2}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#0b92b5;font-size:12px;font-weight:800;letter-spacing:.11em}.hero .eyebrow{background:white;border:1px solid #c7eaf2;padding:7px 12px;border-radius:30px}.hero h1{font:800 clamp(32px,4vw,53px)/1.08 'Plus Jakarta Sans';letter-spacing:-2.2px;margin:17px 0 13px;color:#0b1028}.hero h1 span{color:#1e2a78}.hero-copy>p{max-width:510px;color:#53617c;line-height:1.7;font-size:18px}.hero-points{display:flex;flex-wrap:wrap;gap:15px;margin:23px 0}.hero-points span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#25345c}.hero-points svg{width:17px;color:#119fc4}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:9px;padding:12px 17px;font-size:15px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:linear-gradient(110deg,#147cc6,#0b55a8);color:white;box-shadow:0 8px 18px #116bb533}.btn-whatsapp{background:white;color:#12844e;border:1px solid #9adcb9}.hero-note{font-size:12px;color:#7c8ba2;margin-top:17px}.hero-art{height:360px;position:relative;z-index:1}.hero-glow{position:absolute;width:330px;height:290px;right:50px;top:35px;background:radial-gradient(ellipse,#fff 0,#c7f4fb 60%,transparent 72%);border-radius:50%}.hero-product{position:absolute;box-shadow:0 22px 28px #13396129;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#12366e;border:1px solid #d5e9ef}.hero-product span{font-size:58px;font-weight:900;color:#0c9bc4;font-style:italic}.hero-product b{font-size:15px;letter-spacing:1px}.hero-product small{font-size:12px;letter-spacing:2px}.product-bag{width:155px;height:200px;right:190px;top:55px;background:linear-gradient(130deg,#fff,#d7f5fa);border-radius:9px;clip-path:polygon(10% 13%,90% 13%,100% 100%,0 100%)}.product-bag:before{content:'';position:absolute;width:62px;height:45px;border:8px solid #1e2a78;border-bottom:0;border-radius:40px 40px 0 0;top:-17px}.product-box{width:170px;height:116px;right:45px;bottom:52px;background:linear-gradient(145deg,#fff,#dcebf8);transform:skewY(-8deg);border-radius:9px}.product-roll{width:90px;height:135px;right:315px;bottom:35px;background:linear-gradient(90deg,#fff,#dff6fa);border-radius:40px 40px 12px 12px;transform:rotate(14deg)}.product-card{width:105px;height:70px;right:24px;top:48px;background:#fff;transform:rotate(8deg);border-radius:8px}.product-card b{font-size:38px;color:#119fc4}.product-card span{font-size:12px}.hero-stamp{position:absolute;right:44px;top:180px;border:1px solid #b7e9f2;background:#ffffffd9;border-radius:50%;width:82px;height:82px;display:grid;place-content:center;text-align:center;font-size:12px;line-height:1.1;color:#1e2a78;transform:rotate(12deg)}.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 24px #11395c0f;margin-top:-1px;position:relative;z-index:3}.trust-item{display:flex;align-items:center;gap:12px;padding:18px 22px;border-right:1px solid #edf2f6}.trust-item:last-child{border:0}.trust-item>svg{color:#078fc1;width:26px;height:26px}.trust-item b,.trust-item small{display:block}.trust-item b{font-size:14px}.trust-item small{font-size:12px;color:#77839a;margin-top:4px}.section{padding-top:66px;padding-bottom:24px}.section-heading{text-align:center;margin-bottom:25px}.section-heading h2,.section-title-row h2,.why-copy h2{font:800 34px 'Plus Jakarta Sans';letter-spacing:-1px;color:#0b1028;margin:7px 0}.section-heading p,.section-title-row p{font-size:15px;color:#718098}.category-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.category-card{position:relative;background:white;border:1px solid #e3edf3;border-radius:14px;min-height:155px;padding:19px 13px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;transition:.22s}.category-card:hover{transform:translateY(-5px);border-color:#7bdfe8;box-shadow:var(--shadow)}.category-symbol{width:55px;height:55px;border-radius:16px;background:linear-gradient(145deg,#e8fbff,#d9f1ff);display:grid;place-items:center;font-size:36px;color:#087db4;font-weight:800}.category-card b{font-size:14px}.category-card small{font-size:12px;line-height:1.4;color:#8791a5}.promo-band{margin-top:34px;background:linear-gradient(100deg,#d9f8ff,#eaf7ff);border:1px solid #c8eaf2;border-radius:14px;display:flex;align-items:center;gap:16px;padding:16px 22px}.promo-icon{width:45px;height:45px;border-radius:12px;background:white;display:grid;place-items:center;color:#e99d22;font-size:31px}.promo-band div:nth-child(2){flex:1}.promo-band b,.promo-band span{display:block}.promo-band b{font-size:19px}.promo-band span{font-size:12px;color:#68768e;margin-top:4px}.btn-light{background:white;color:#1455a5}.section-title-row{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}.text-link{display:flex;align-items:center;color:#087db4;font-size:14px;font-weight:800}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product-card{background:white;border:1px solid #e3edf3;border-radius:15px;overflow:hidden;transition:.22s;box-shadow:0 5px 16px #1738680a}.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#a6e9ef}.product-image{height:190px;position:relative;background:#e9f7fb;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.product-card:hover .product-image img{transform:scale(1.06)}.product-badge{position:absolute;left:12px;top:12px;background:#0b8fb5;color:white;font-size:12px;padding:5px 9px;border-radius:20px}.product-info{padding:15px;display:flex;flex-direction:column;gap:7px}.product-info>small{color:#8a96a9;font-size:12px}.product-info>b{font-size:16px}.product-info>strong{font-size:16px;color:#0c65ae}.product-info>strong small{font-size:12px;color:#8893a6}.product-cta{font-size:12px;color:#078eb9;font-weight:800;margin-top:4px}.why-section{margin-top:65px;background:linear-gradient(110deg,#e6f8ff,#f5fdff);border-block:1px solid #d8f0f5}.why-grid{display:grid;grid-template-columns:.9fr 1fr .75fr;gap:35px;align-items:center;padding-block:44px}.why-visual{height:245px;display:grid;place-items:center;position:relative}.why-sheet{width:220px;height:165px;background:linear-gradient(140deg,#fff,#d9f2f8);border-radius:13px;box-shadow:0 18px 32px #11395c26;transform:rotate(-8deg);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#17336b}.sheet-logo{font-size:68px;color:#0d9bc4;font-weight:900;font-style:italic}.why-sheet b{text-align:center;font-size:21px}.why-sheet span{font-size:12px;letter-spacing:2px;margin-top:9px}.why-orbit{position:absolute;width:290px;height:195px;border:2px solid #a4eaf1;border-radius:50%;transform:rotate(25deg)}.why-copy p{font-size:15px;line-height:1.7;color:#718098}.why-copy ul{list-style:none;padding:0;display:grid;gap:10px}.why-copy li{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700}.why-copy li svg{width:16px;color:#0aa4bf}.help-card{background:white;border:1px solid #dceef3;border-radius:17px;padding:25px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;box-shadow:var(--shadow)}.help-card>svg{color:#0a9fc3;width:28px}.help-card b{font-size:21px}.help-card span{font-size:14px;color:#738097}.footer{background:#0b1d4d;color:#dce9ff}.footer-main{max-width:1280px;margin:auto;padding:46px 24px 35px;display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:28px}.footer .brand-name{color:white}.footer .brand-mark{color:#2de2e6}.footer-brand p,.footer-main a,.footer-main p{font-size:12px;line-height:1.7;color:#b9cbe7}.footer-main h4{font-size:15px;color:white;margin:4px 0 15px}.footer-main>div:not(:first-child){display:flex;flex-direction:column;gap:10px}.footer-main p{display:flex;align-items:center;gap:8px;margin:0}.socials{display:flex;gap:12px;margin-top:17px}.socials a{color:#2de2e6}.socials svg{width:17px}.footer-bottom{border-top:1px solid #263d6c;max-width:1280px;margin:auto;padding:17px 24px;display:flex;justify-content:space-between;font-size:12px;color:#91a8d0}.page-wrap{padding-top:35px;padding-bottom:70px;min-height:55vh}.page-banner{background:linear-gradient(105deg,#0d2c75,#1679b8 65%,#2de2e6);border-radius:18px;padding:38px 42px;color:white;position:relative;overflow:hidden}.page-banner .eyebrow{color:#b7f7f8}.page-banner h1{font:800 40px 'Plus Jakarta Sans';margin:9px 0}.page-banner p{font-size:16px;color:#e0f5ff;margin:0}.page-banner.compact{padding:28px 35px}.catalog-layout{display:grid;grid-template-columns:225px 1fr;gap:25px;margin-top:28px}.catalog-sidebar,.summary-card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;height:max-content}.catalog-sidebar h3{display:flex;gap:8px;align-items:center;font-size:16px}.catalog-sidebar button{width:100%;text-align:left;border:0;background:transparent;padding:10px 8px;border-radius:8px;font-size:14px;color:#58647e;display:flex;justify-content:space-between}.catalog-sidebar button.selected,.catalog-sidebar button:hover{background:#e9faff;color:#067fa9;font-weight:800}.catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.catalog-toolbar label{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--line);border-radius:9px;padding:10px 13px;flex:1}.catalog-toolbar label svg{width:16px}.catalog-toolbar input{border:0;outline:0;width:100%;font-size:14px}.catalog-toolbar>div{display:flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:9px;padding:9px}.catalog-toolbar select{border:0;background:transparent;font-size:14px}.result-count{font-size:12px;color:#7c879c}.catalog-content .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:55px}.detail-image{height:480px;border-radius:18px;background:white;border:1px solid var(--line);overflow:hidden;position:relative}.detail-image img{width:100%;height:100%;object-fit:cover}.detail-info h1{font:800 37px 'Plus Jakarta Sans'}.detail-info>p{font-size:16px;color:#758198;line-height:1.7}.detail-price{display:block;color:#0878b6;font-size:28px;margin:18px 0}.variant-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.variant-fields label,.quantity-field,.contact-form label{display:grid;gap:7px;font-size:14px;font-weight:800}.variant-fields select,.quantity-field input,.contact-form input,.contact-form textarea{border:1px solid #dfe9ef;background:white;border-radius:8px;padding:11px;font-size:15px;width:100%}.quantity-field{margin-top:15px;max-width:180px}.detail-actions{display:flex;gap:12px;margin-top:20px}.icon-button{width:45px;border:1px solid var(--line);border-radius:9px;background:white;color:#0c84b0}.safe-note{display:flex;gap:8px;background:#effbfc;color:#567187;padding:12px;border-radius:9px;font-size:12px;margin-top:18px}.cart-layout{display:grid;grid-template-columns:1fr 330px;gap:24px;margin-top:25px}.cart-list{display:grid;gap:12px}.cart-row{display:flex;align-items:center;gap:16px;background:white;border:1px solid var(--line);border-radius:13px;padding:13px}.cart-row>img{width:90px;height:80px;object-fit:cover;border-radius:9px}.cart-row-info{flex:1;display:grid;gap:6px}.cart-row-info b{font-size:16px}.cart-row-info small{font-size:12px;color:#8190a4}.cart-row-info strong{font-size:14px;color:#0c74b4}.quantity-stepper{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:8px;padding:6px}.quantity-stepper button,.remove-button{border:0;background:transparent;color:#1676a8}.summary-card h3{font-size:18px}.summary-card>div{display:flex;justify-content:space-between;gap:8px;margin:13px 0;font-size:14px;color:#718098}.summary-card .summary-total{font-size:16px;color:#152047;font-weight:800}.summary-card p{font-size:12px;color:#8a95a8;line-height:1.6}.full{width:100%}.empty-cart,.empty-state{padding:55px 20px;text-align:center;background:white;border:1px dashed #c9dfe9;border-radius:15px;margin-top:25px;color:#68758c}.content-panel{max-width:800px;background:white;border:1px solid var(--line);border-radius:16px;padding:30px;margin:25px auto 0;color:#66738a;font-size:16px;line-height:1.8}.contact-form{display:grid;gap:14px;margin-top:22px}.form-note{background:#e9f9f5;color:#14745c;padding:10px;border-radius:8px;font-size:14px}.admin-gate{min-height:calc(100vh - 106px);background:#f3f6fc;display:grid;grid-template-columns:235px 1fr}.admin-sidebar{background:#0b1744;color:white;padding:25px 15px;display:flex;flex-direction:column;gap:8px}.admin-brand{display:flex;align-items:center;gap:10px;padding:5px 10px 30px}.admin-brand b{font-size:16px}.admin-brand small{display:block;font-size:12px;color:#8db8df}.admin-sidebar button,.admin-back{border:0;background:transparent;color:#b9c9e8;display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;font-size:14px}.admin-sidebar button.active{background:#1e3980;color:white}.admin-content{padding:38px;max-width:1100px}.admin-top{display:flex;justify-content:space-between;font-size:15px;font-weight:800}.admin-status{color:#a06a17;background:#fff4da;padding:6px 10px;border-radius:20px;font-size:12px}.admin-welcome{margin:40px 0 25px}.admin-welcome h1{font:800 35px 'Plus Jakarta Sans'}.admin-welcome p,.admin-notice p,.admin-notice small{color:#75829b;font-size:15px}.admin-notice{display:flex;gap:15px;background:white;border:1px solid #dfe9f0;border-radius:13px;padding:22px;max-width:650px}.admin-notice>svg{color:#1787b4}.admin-notice b{font-size:16px}@media(max-width:1100px){.header-inner{gap:15px}.nav-links{gap:11px}.nav-links a{font-size:12px}.brand-tagline,.brand i{display:none}.category-grid{grid-template-columns:repeat(4,1fr)}.why-grid{grid-template-columns:.7fr 1fr}.help-card{grid-column:2}.footer-main{grid-template-columns:1.4fr repeat(2,1fr)}}@media(max-width:760px){.announcement{font-size:12px}.header-inner{height:66px;padding:0 17px;justify-content:space-between}.brand-mark{font-size:45px}.brand-name{font-size:19px}.mobile-menu{display:block;order:3}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:15px 20px 20px;box-shadow:0 12px 18px #142d4c18;flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:10px;font-size:15px}.header-actions{margin-left:auto;gap:12px}.hero{grid-template-columns:1fr;margin-top:12px}.hero-copy{padding:28px 23px 10px}.hero h1{font-size:42px}.hero-copy>p{font-size:15px}.hero-points{gap:10px;margin:17px 0}.hero-art{height:245px;transform:scale(.78);transform-origin:top center}.hero-glow{right:25px;top:10px}.product-bag{right:145px;top:25px}.product-box{right:15px;bottom:10px}.product-roll{right:255px;bottom:5px}.product-card{right:2px;top:22px}.hero-stamp{right:22px;top:130px}.trust-strip{grid-template-columns:1fr 1fr;margin-top:10px}.trust-item{padding:13px;border-bottom:1px solid #edf2f6}.trust-item:nth-child(2){border-right:0}.trust-item:nth-child(3),.trust-item:nth-child(4){border-bottom:0}.section{padding-top:45px}.section-heading h2,.section-title-row h2,.why-copy h2{font-size:30px}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category-card{min-height:140px;padding:14px 9px}.category-card:last-child{grid-column:span 2}.promo-band{flex-wrap:wrap;padding:14px}.promo-band div:nth-child(2){min-width:calc(100% - 70px)}.product-grid,.catalog-content .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{height:140px}.product-info{padding:11px}.why-grid{grid-template-columns:1fr;gap:20px;padding-block:30px}.why-visual{height:200px}.help-card{grid-column:auto}.footer-main{grid-template-columns:1fr 1fr;gap:25px;padding-top:35px}.footer-brand{grid-column:span 2}.footer-bottom{padding:15px 20px;gap:10px;flex-direction:column}.page-wrap{padding-top:20px;padding-bottom:45px}.page-banner{padding:27px 23px}.page-banner h1{font-size:34px}.catalog-layout{grid-template-columns:1fr}.catalog-sidebar{display:flex;overflow:auto;gap:5px;align-items:center;padding:10px}.catalog-sidebar h3{display:none}.catalog-sidebar button{white-space:nowrap;width:auto;padding:8px 10px}.catalog-toolbar{flex-direction:column;align-items:stretch}.detail-layout{grid-template-columns:1fr;gap:25px}.detail-image{height:320px}.detail-info h1{font-size:31px}.cart-layout{grid-template-columns:1fr}.cart-row{gap:9px;flex-wrap:wrap}.cart-row>img{width:72px;height:70px}.cart-row-info{min-width:calc(100% - 95px)}.admin-gate{grid-template-columns:1fr}.admin-sidebar{padding:12px;flex-direction:row;overflow:auto}.admin-brand{padding:5px;min-width:max-content}.admin-sidebar button{min-width:max-content}.admin-back{display:none}.admin-content{padding:22px}}@media(max-width:390px){.hero h1{font-size:36px}.hero-art{transform:scale(.68);height:215px}.header-actions{gap:8px}.product-image{height:120px}}
+
+/* Official SDESAIN brand assets: preserve the original image proportions. */
+.brand-logo{display:block;height:auto;object-fit:contain;flex:0 0 auto}
+.brand-logo-header{width:158px;max-height:42px}
+.brand-logo-footer{width:174px;max-height:48px}
+.footer-logo{display:inline-flex;align-items:center;width:max-content}
+@media(max-width:1100px){.brand-logo-header{width:142px}}
+@media(max-width:760px){.brand-logo-header{width:132px;max-height:36px}.brand-logo-footer{width:160px}}
+@media(max-width:390px){.brand-logo-header{width:116px}}
+
+/* Phase 1 storefront refinement */
+.hero-photo-art{height:390px;min-width:0;display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr;gap:13px;padding:28px 24px 28px 8px;align-content:center}
+.hero-photo-main,.hero-photo-secondary,.hero-photo-tertiary{position:relative;min-width:0;overflow:hidden;border:7px solid #fff;border-radius:18px;background:#d9f7fa;box-shadow:0 18px 35px #102b4b24}
+.hero-photo-main{grid-row:1 / 3;min-height:270px;transform:rotate(-3deg)}
+.hero-photo-secondary{min-height:150px;transform:rotate(3deg)}
+.hero-photo-tertiary{min-height:150px;transform:rotate(-2deg)}
+.hero-photo-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.hero-photo-main:after,.hero-photo-secondary:after,.hero-photo-tertiary:after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#07152bd9)}
+.hero-photo-main>span,.hero-photo-secondary>span,.hero-photo-tertiary>span{position:absolute;z-index:1;left:14px;bottom:13px;color:white;font-size:12px;font-weight:800;letter-spacing:.12em}
+.hero-photo-stamp{position:absolute;z-index:3;right:13px;bottom:8px;width:84px;height:84px;border-radius:50%;display:grid;align-content:center;justify-items:center;background:#2de2e6;border:6px solid white;color:#0b1028;box-shadow:0 10px 25px #0b10283b;transform:rotate(9deg)}
+.hero-photo-stamp strong{font-size:28px;line-height:1}
+.hero-photo-stamp span{font-size:12px;font-weight:900;letter-spacing:.08em}
+.demo-disclaimer{margin:15px 0 0;padding:12px 14px;border:1px solid #d7edf1;border-radius:10px;background:#f4feff;color:#66758b;font-size:12px;line-height:1.65}
+.catalog-result-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.catalog-result-row .result-count{margin:12px 0}
+.clear-filter{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#087da5;font-size:12px;font-weight:700}
+.sort-label{font-size:12px;color:#66738a;white-space:nowrap}
+.detail-media-column{min-width:0}
+.detail-image{position:relative}
+.detail-image .image-caption{position:absolute;left:12px;bottom:12px;padding:6px 9px;border-radius:6px;background:#0b1028bd;color:white;font-size:12px}
+.detail-media-column .demo-disclaimer{margin-top:12px}
+.breadcrumbs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 20px;color:#738198;font-size:12px}
+.breadcrumbs a{color:#087da5;font-weight:700}
+.breadcrumbs span{color:#273452}
+@media(max-width:1100px){.hero-photo-art{padding-right:14px;gap:10px}.hero-photo-main{min-height:240px}}
+@media(max-width:760px){.hero-photo-art{height:280px;padding:12px 20px 20px;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:9px;transform:none}.hero-photo-main{min-height:220px}.hero-photo-secondary,.hero-photo-tertiary{min-height:100px}.hero-photo-main,.hero-photo-secondary,.hero-photo-tertiary{border-width:5px;border-radius:13px}.hero-photo-stamp{width:68px;height:68px;right:12px;bottom:7px;border-width:4px}.hero-photo-stamp strong{font-size:22px}.hero-photo-main>span,.hero-photo-secondary>span,.hero-photo-tertiary>span{font-size:12px;left:9px;bottom:9px}.catalog-result-row{align-items:flex-start}.detail-media-column .detail-image{height:320px}}
+@media(max-width:390px){.hero-photo-art{height:245px;padding-inline:12px}.hero-photo-main{min-height:190px}.hero-photo-stamp{width:60px;height:60px}.hero-photo-stamp strong{font-size:20px}}
+
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.not-found-page{display:grid;place-items:center;min-height:58vh}
+.not-found-card{max-width:620px;text-align:center;padding:42px 28px;border:1px solid var(--line);border-radius:20px;background:white;box-shadow:var(--shadow)}
+.not-found-icon{width:70px;height:70px;display:grid;place-items:center;margin:0 auto 18px;border-radius:20px;background:#e7fbfd;color:#0789ad}
+.not-found-card h1{font:800 clamp(26px,4vw,38px)/1.15 'Plus Jakarta Sans';color:var(--navy);margin:12px 0}
+.not-found-card p{font-size:16px;line-height:1.75;color:var(--muted);max-width:500px;margin:0 auto 22px}
+.not-found-card .hero-buttons{justify-content:center}
+
+.cart-row-info>span{display:block;color:#728098;font-size:12px;margin:4px 0}
+.cart-row-info>strong{display:block;color:#0b1028;font-size:16px}
+.cart-row-info>strong small{font-size:12px;font-weight:600;color:#77839a}
+.cart-quantity{display:grid;gap:5px;justify-items:center}
+.cart-quantity>label,.cart-quantity>small{font-size:12px;color:#6c7890}
+.quantity-stepper input{width:46px;min-width:0;border:0;background:transparent;text-align:center;font-size:15px;font-weight:800;color:#1c2a4a;padding:4px 0}
+.quantity-stepper input::-webkit-inner-spin-button,.quantity-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.checkout-disabled-note{display:block;margin-top:10px;color:#8a6570;font-size:12px;line-height:1.5}
+@media(max-width:760px){.cart-row{grid-template-columns:64px minmax(0,1fr) auto;gap:12px}.cart-quantity{grid-column:2;justify-items:start}.cart-row .remove-button{grid-column:3;grid-row:1}.cart-quantity .quantity-stepper{display:flex;align-items:center}.cart-row-info{min-width:0}}
+
+/* Secure admin access screens */
+.admin-auth-page{min-height:calc(100vh - 106px);padding:42px 20px;display:grid;place-items:center;background:radial-gradient(circle at 15% 15%,#d8fbff 0,transparent 32%),linear-gradient(135deg,#f4feff,#eaf3ff 55%,#dffaff)}
+.admin-auth-card{width:min(100%,440px);padding:34px;background:#fff;border:1px solid #dcebf2;border-radius:20px;box-shadow:0 24px 65px #0b24501a;display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.admin-auth-card>svg{color:#0b91b8}
+.admin-auth-card h1{font:800 34px 'Plus Jakarta Sans';color:#0b1028;margin:0}
+.admin-auth-card>p{font-size:15px;line-height:1.7;color:#718098;margin:0 0 6px}
+.admin-auth-back{font-size:14px;color:#087da5;font-weight:800;margin-bottom:8px}
+.admin-auth-icon{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#e6fcff,#dcecff);display:grid;place-items:center;color:#0b8db5}
+.admin-login-form{width:100%;display:grid;gap:9px;margin-top:6px}
+.admin-login-form label{font-size:14px;font-weight:800;color:#263452;margin-top:5px}
+.admin-login-form input{width:100%;border:1px solid #d9e6ed;border-radius:9px;padding:12px 13px;font-size:15px;outline:none;background:#fbfeff}
+.admin-login-form input:focus{border-color:#26bfce;box-shadow:0 0 0 3px #2de2e626}
+.admin-login-form button{margin-top:9px}
+.admin-login-error{margin:3px 0;background:#fff1f1;border:1px solid #ffd4d4;color:#a63232;padding:10px;border-radius:8px;font-size:14px}
+.admin-auth-footnote{font-size:12px;line-height:1.6;color:#8490a4;margin-top:6px}
+.admin-auth-loading{display:flex;align-items:center;gap:10px;color:#23436a;font-size:15px;font-weight:700}
+.spin{animation:admin-spin 1s linear infinite}
+@keyframes admin-spin{to{transform:rotate(360deg)}}
+.admin-signout{display:inline-flex;align-items:center;gap:7px;border:1px solid #dce7ef;background:white;color:#40516f;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:800}
+.admin-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px;max-width:900px}
+.admin-module-grid>div{display:grid;gap:9px;background:white;border:1px solid #dfeaf0;border-radius:13px;padding:18px}
+.admin-module-grid svg{color:#118db3}
+.admin-module-grid b{font-size:15px;color:#1a2948}
+.admin-module-grid span{font-size:12px;line-height:1.5;color:#7b879b}
+.admin-sidebar button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:760px){.admin-auth-page{padding:25px 14px}.admin-auth-card{padding:25px 20px}.admin-module-grid{grid-template-columns:1fr}.admin-content{min-width:0}.admin-top{gap:10px;align-items:center}}
+
+/* Admin catalog management */
+.admin-catalog{max-width:1120px;margin:0 auto}
+.admin-catalog-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:22px 0}
+.admin-catalog-head h2{font:800 30px 'Plus Jakarta Sans';color:#0b1028;margin:6px 0}
+.admin-catalog-head p{font-size:14px;color:#718098;margin:0}
+.admin-catalog-tabs{display:flex;gap:8px;border-bottom:1px solid #dce6ef;margin-bottom:18px}
+.admin-catalog-tabs button{padding:11px 16px;border:0;border-bottom:3px solid transparent;background:transparent;color:#6b7890;font-size:14px;font-weight:800}
+.admin-catalog-tabs button.active{border-color:#2de2e6;color:#087fa7}
+.admin-editor,.admin-data-table{background:#fff;border:1px solid #dfe8f0;border-radius:14px;padding:20px;margin:15px 0;box-shadow:0 8px 24px #0b24400a}
+.admin-editor-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.admin-editor-title h3,.admin-data-table h3{font-size:18px;color:#142344;margin:0 0 12px}
+.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.admin-form-grid label{display:grid;gap:6px;color:#40516e;font-size:12px;font-weight:800}
+.admin-form-grid input:not([type=checkbox]),.admin-form-grid select,.admin-form-grid textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #dce6ef;border-radius:8px;background:#fbfdff;color:#253653;font:500 14px 'DM Sans';outline:none}
+.admin-form-grid input:focus,.admin-form-grid select:focus,.admin-form-grid textarea:focus{border-color:#2abfce;box-shadow:0 0 0 3px #2de2e622}
+.admin-form-grid .admin-span-2{grid-column:span 2}
+.admin-form-grid .admin-check{display:flex;align-items:center;gap:8px;font-weight:700}
+.admin-editor-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px}
+.admin-secondary,.admin-icon-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dce6ef;background:white;color:#40516e;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:800}
+.admin-icon-button{padding:7px;margin:2px}
+.admin-icon-button.danger{color:#b33b49}
+.admin-data-table h3{margin-bottom:14px}
+.admin-table-scroll{overflow:auto}
+.admin-table-scroll table{width:100%;border-collapse:collapse;text-align:left;min-width:540px}
+.admin-table-scroll th{font-size:12px;color:#8190a5;text-transform:uppercase;letter-spacing:.08em;padding:10px;border-bottom:1px solid #e6edf3}
+.admin-table-scroll td{font-size:12px;color:#40516e;padding:12px 10px;border-bottom:1px solid #edf1f5}
+.admin-table-scroll td b,.admin-table-scroll td small{display:block}
+.admin-table-scroll td small{font-size:12px;color:#8a96a8;margin-top:4px}
+.admin-pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#f1f3f6;color:#6d788b;font-size:12px;font-weight:800}
+.admin-pill.published{background:#e6faf5;color:#087b62}
+.admin-success,.admin-error{padding:11px 13px;border-radius:9px;font-size:12px;line-height:1.5}
+.admin-success{background:#eafaf5;border:1px solid #c8eee0;color:#14785f}
+.admin-error{background:#fff1f1;border:1px solid #ffd7d7;color:#a83240}
+.admin-module-grid>button{display:grid;gap:9px;text-align:left;background:white;border:1px solid #dfeaf0;border-radius:13px;padding:18px;color:inherit}
+.admin-module-grid>button:hover{border-color:#2de2e6;box-shadow:0 10px 25px #0b244012}
+@media(max-width:760px){.admin-catalog-head{align-items:flex-start}.admin-editor,.admin-data-table{padding:14px}.admin-form-grid{grid-template-columns:1fr}.admin-form-grid .admin-span-2{grid-column:auto}.admin-catalog-head h2{font-size:26px}}
+
+/* Admin order management */
+.admin-orders{max-width:1120px;margin:0 auto}
+.admin-order-card{display:grid;gap:14px}
+.admin-order-heading,.admin-order-total{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-order-heading>div,.admin-order-customer{display:grid;gap:4px}
+.admin-order-heading b{font-size:18px;color:#142344}
+.admin-order-heading small,.admin-order-customer span{font-size:12px;color:#718098}
+.admin-order-status{padding:6px 10px;border-radius:20px;background:#e8fbfc;color:#087f8b;font-size:12px;font-weight:800}
+.admin-order-items{display:grid;gap:8px;padding:12px;background:#f7fafc;border-radius:10px}
+.admin-order-items>div{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#40516e}
+.admin-order-total{padding-top:10px;border-top:1px solid #e7edf3;font-size:14px;color:#52627a}
+.admin-order-total b{font-size:16px;color:#0b1028}
+.admin-order-card>p{font-size:14px;color:#52627a;margin:0}
+.admin-order-card>.admin-primary{justify-self:start}
+@media(max-width:600px){.admin-order-heading,.admin-order-total{align-items:flex-start;flex-direction:column}.admin-order-items>div{flex-direction:column;gap:3px}}
+
+/* ============================================================================
+   SDESAIN Percetakan — Extended E-Commerce, Calculator & Futuristic UI Styles
+   Official Palette: #0B1028 | #1E2A78 | #2DE2E6 | #B7F7F8 | #F4FEFF
+   ============================================================================ */
+
+.announcement{height:auto;min-height:34px;padding:7px 16px;flex-wrap:wrap;text-align:center}
+.announcement strong{font-weight:600;color:#e9ffff}
+.announcement-link{color:#2de2e6;font-weight:800;margin-left:6px;text-decoration:underline;text-underline-offset:3px}
+
+/* Futuristic dark-navy hero with cyan energy grid */
+.hero-futuristic{background:radial-gradient(circle at 78% 18%,rgba(45,226,230,.28) 0,transparent 38%),linear-gradient(125deg,#0b1028 0%,#131f57 55%,#1e2a78 100%);border:1px solid rgba(45,226,230,.28);color:#f4feff;min-height:460px;overflow:hidden}
+.hero-futuristic:after{border-color:rgba(45,226,230,.18)}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(183,247,248,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(183,247,248,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 65% 40%,#000 0%,transparent 75%);pointer-events:none}
+.hero-futuristic .eyebrow{background:rgba(45,226,230,.14);border-color:rgba(45,226,230,.4);color:#b7f7f8}
+.hero-futuristic h1{color:#ffffff;font-size:clamp(30px,3.8vw,50px)}
+.hero-futuristic .hero-copy>p{color:#d5e6f8}
+.hero-futuristic .hero-points span{color:#b7f7f8}
+.hero-futuristic .hero-points svg{color:#2de2e6}
+
+.btn-cyan{background:#2de2e6;color:#0b1028;box-shadow:0 10px 24px rgba(45,226,230,.28)}
+.btn-cyan:hover{background:#5becef}
+.btn-cta-glow{background:linear-gradient(110deg,#2de2e6,#1ec5d6);color:#0b1028;box-shadow:0 10px 28px rgba(45,226,230,.35)}
+.btn-outline-light{background:rgba(255,255,255,.08);color:#f4feff;border:1px solid rgba(183,247,248,.45)}
+.btn-outline-light:hover{background:rgba(255,255,255,.16)}
+.btn-outline-dark{background:#fff;color:#0b1028;border:1px solid #c7d9e8}
+
+.hero-carousel-controls{display:flex;align-items:center;gap:12px;margin-top:24px}
+.carousel-arrow{width:34px;height:34px;border-radius:50%;border:1px solid rgba(183,247,248,.35);background:rgba(11,16,40,.45);color:#f4feff;display:grid;place-items:center}
+.carousel-arrow:hover{border-color:#2de2e6;color:#2de2e6}
+.carousel-dots{display:flex;gap:8px}
+.carousel-dots button{width:10px;height:10px;border-radius:20px;border:0;background:rgba(183,247,248,.35);padding:0;transition:.25s}
+.carousel-dots button.active{width:28px;background:#2de2e6}
+
+.hero-showcase{height:400px;display:flex;align-items:center;justify-content:center;padding:28px 36px 28px 10px;position:relative;z-index:2}
+.hero-showcase-frame{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;border:2px solid rgba(45,226,230,.45);box-shadow:0 26px 50px rgba(0,0,0,.35);background:#0b1028}
+.hero-showcase-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-showcase-frame:after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(11,16,40,.9))}
+.hero-showcase-badge{position:absolute;z-index:2;left:18px;bottom:16px;padding:6px 12px;border-radius:30px;background:rgba(45,226,230,.92);color:#0b1028;font-size:12px;font-weight:900;letter-spacing:.1em}
+.hero-floating-stat{position:absolute;left:-6px;top:38px;z-index:3;background:rgba(11,16,40,.88);border:1px solid rgba(45,226,230,.45);backdrop-filter:blur(10px);border-radius:14px;padding:12px 16px;color:#fff;display:grid;gap:2px}
+.hero-floating-stat strong{color:#2de2e6;font-size:25px;line-height:1}
+.hero-floating-stat span{font-size:12px;color:#b7f7f8;letter-spacing:.05em}
+
+/* Floating WhatsApp button */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#0b1028;color:#2de2e6;border:1px solid rgba(45,226,230,.6);box-shadow:0 14px 32px rgba(11,16,40,.35);font-size:15px;font-weight:800;transition:.2s}
+.wa-float:hover{transform:translateY(-3px);background:#1e2a78;color:#fff}
+
+/* Services grid */
+.services-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.service-card{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid #dcebf3;border-radius:16px;padding:22px;height:100%;transition:.22s;box-shadow:0 6px 18px rgba(11,16,40,.05)}
+.service-card:hover{transform:translateY(-5px);border-color:#2de2e6;box-shadow:var(--shadow)}
+.service-card-top{display:flex;justify-content:space-between;align-items:center}
+.service-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0b1028,#1e2a78);color:#2de2e6;display:grid;place-items:center}
+.service-tag{font-size:12px;font-weight:800;letter-spacing:.08em;color:#0b6e8e;background:#e6fafb;border:1px solid #b7f7f8;padding:4px 9px;border-radius:20px}
+.service-card h3{margin:0;font:800 18px 'Plus Jakarta Sans';color:#0b1028}
+.service-card p{margin:0;font-size:14px;line-height:1.65;color:#62708a;flex:1}
+.service-link{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:800;color:#1e2a78}
+
+/* Promo band dark */
+.promo-band-dark{background:linear-gradient(110deg,#0b1028,#1e2a78);border-color:rgba(45,226,230,.35);color:#fff;padding:24px 28px}
+.promo-band-dark b{color:#fff}
+.promo-band-dark span{color:#c9e1f8}
+.promo-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Process section */
+.process-section{background:#eefafd;border-block:1px solid #d4eff4;margin-top:40px;padding-bottom:54px}
+.process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.process-card{background:#fff;border:1px solid #d8edf2;border-radius:16px;padding:22px;position:relative;display:grid;gap:10px}
+.process-step{font:800 33px 'Plus Jakarta Sans';color:#2de2e6;line-height:1;opacity:.85}
+.process-icon{width:38px;height:38px;border-radius:10px;background:#0b1028;color:#2de2e6;display:grid;place-items:center}
+.process-card h3{margin:0;font:800 17px 'Plus Jakarta Sans';color:#0b1028}
+.process-card p{margin:0;font-size:14px;line-height:1.6;color:#64748b}
+
+/* Why logo img */
+.why-logo-img{width:76px;height:76px;object-fit:contain;border-radius:50%;margin-bottom:8px}
+
+/* Reviews & Blog */
+.reviews-grid,.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.review-card{background:#fff;border:1px solid #dcebf3;border-radius:16px;padding:20px;display:grid;gap:10px}
+.review-stars{display:flex;gap:4px}
+.review-card p{margin:0;font-size:15px;line-height:1.7;color:#334155}
+.review-card small{color:#7c8aa2;font-size:12px}
+.admin-reply{background:#f0fbfd;border-left:3px solid #2de2e6;padding:8px 10px;border-radius:6px;font-size:14px}
+
+.blog-card{display:flex;flex-direction:column;background:#fff;border:1px solid #dcebf3;border-radius:16px;overflow:hidden;transition:.2s}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#2de2e6}
+.blog-cover{height:175px;overflow:hidden;background:#e8f8fb}
+.blog-cover img{width:100%;height:100%;object-fit:cover}
+.blog-card-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.blog-card-body h3{margin:0;font:800 18px 'Plus Jakarta Sans';color:#0b1028}
+.blog-card-body p{margin:0;font-size:14px;line-height:1.6;color:#64748b;flex:1}
+.blog-article-cover{width:100%;max-height:420px;object-fit:cover;border-radius:14px;margin-bottom:18px}
+.blog-lead{font-size:19px;font-weight:600;color:#0b1028}
+.blog-body-text p{font-size:16px;line-height:1.85;color:#334155}
+
+/* FAQ Accordion */
+.faq-list{display:grid;gap:10px}
+.faq-item{background:#fff;border:1px solid #dcebf3;border-radius:13px;overflow:hidden}
+.faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border:0;background:transparent;text-align:left;font-weight:700;font-size:16px;color:#0b1028}
+.faq-item.open button svg{transform:rotate(180deg);color:#0b91b8}
+.faq-item p{margin:0;padding:0 20px 18px;font-size:15px;line-height:1.75;color:#52627a}
+.faq-cat{display:block;font-size:12px;color:#0b91b8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+
+/* Contact CTA card */
+.contact-cta-card{background:linear-gradient(125deg,#0b1028 0%,#1e2a78 100%);border:1px solid rgba(45,226,230,.35);border-radius:20px;padding:38px 42px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.contact-cta-card .eyebrow{color:#2de2e6}
+.contact-cta-card h2{margin:8px 0;font:800 clamp(22px,3vw,30px) 'Plus Jakarta Sans';color:#fff}
+.contact-cta-card p{margin:0;max-width:560px;font-size:16px;color:#d5e6f8}
+
+/* Sidebar calculator CTA */
+.sidebar-calc-cta{margin-top:14px;display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:linear-gradient(135deg,#0b1028,#1e2a78);color:#fff}
+.sidebar-calc-cta svg{color:#2de2e6;flex-shrink:0}
+.sidebar-calc-cta b{display:block;font-size:14px}
+.sidebar-calc-cta small{display:block;font-size:12px;color:#b7f7f8}
+
+/* Product detail gallery, upload & related */
+.detail-thumbs{display:flex;gap:8px;margin-top:10px;overflow:auto}
+.detail-thumbs button{width:70px;height:64px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#fff;flex-shrink:0}
+.detail-thumbs button.active{border-color:#2de2e6}
+.detail-thumbs img{width:100%;height:100%;object-fit:cover}
+.delivery-info-box{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.delivery-info-box svg{color:#0b91b8;flex-shrink:0;margin-top:2px}
+.delivery-info-box b{font-size:15px;color:#0b1028}
+.delivery-info-box p{margin:4px 0 0;font-size:14px;color:#64748b;line-height:1.55}
+.calc-inline-banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:11px;background:#0b1028;color:#fff;margin-top:14px}
+.calc-inline-banner svg{color:#2de2e6}
+.calc-inline-banner div{flex:1}
+.calc-inline-banner b{display:block;font-size:15px}
+.calc-inline-banner small{display:block;font-size:12px;color:#b7f7f8}
+.design-upload-box{display:grid;gap:10px;margin-top:16px;padding:14px;border:1px dashed #9bdbe4;border-radius:12px;background:#f7feff}
+.upload-label{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:#1e2a78;cursor:pointer;flex-wrap:wrap}
+.upload-label input[type=file]{font-size:12px;width:100%}
+.upload-status{display:block;font-size:12px;line-height:1.45}
+.upload-status.ok{color:#0f766e}
+.upload-status.err{color:#b91c1c}
+.checkbox-inline{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#0b1028;cursor:pointer}
+.checkbox-inline span{display:inline-flex;align-items:center;gap:5px}
+.design-upload-box textarea{width:100%;border:1px solid #d5e6ed;border-radius:8px;padding:9px 11px;font-size:14px;background:#fff}
+
+/* Calculator pages */
+.calc-notice{display:flex;gap:10px;align-items:center;margin-top:18px;padding:12px 16px;border-radius:11px;background:#fff8e6;border:1px solid #f5d896;color:#7a550b;font-size:14px}
+.calc-tabs{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.calc-tabs button{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border:1px solid #d6e6ef;border-radius:10px;background:#fff;color:#40516e;font-size:15px;font-weight:800}
+.calc-tabs button.active{background:#0b1028;color:#2de2e6;border-color:#0b1028}
+.calc-layout{display:grid;grid-template-columns:1fr 350px;gap:22px;margin-top:18px;align-items:start}
+.calc-panel{margin:0;max-width:none}
+.calc-panel h2{margin:0 0 16px;font:800 21px 'Plus Jakarta Sans';color:#0b1028}
+.calc-summary{position:sticky;top:96px}
+.calc-actions{display:grid;gap:9px;margin-top:16px}
+.tier-list{margin-top:14px;padding-top:12px;border-top:1px solid #edf2f6;display:grid;gap:4px;font-size:12px;color:#52627a}
+.tier-list span{color:#0b6e8e;font-weight:700}
+
+/* Coupon & Checkout */
+.coupon-form{display:grid;gap:8px;margin:12px 0;padding:12px;border-radius:10px;background:#f4feff;border:1px solid #d7eef3}
+.coupon-form label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#0b1028}
+.coupon-input-row{display:flex;gap:6px}
+.coupon-input-row input{flex:1;min-width:0;border:1px solid #cde3ec;border-radius:8px;padding:8px 10px;font-size:14px}
+.clear-coupon{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:#b91c1c;font-size:12px;font-weight:700;padding:0;justify-self:start}
+.cart-meta{color:#0b6e8e !important;font-weight:600}
+.checkout-form{margin:0;max-width:none}
+.checkout-form h3{margin:10px 0 2px;font-size:18px;color:#0b1028}
+.radio-card-group{display:grid;gap:9px}
+.radio-card{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #d7e6ef;border-radius:10px;background:#fff;cursor:pointer}
+.radio-card.active{border-color:#2de2e6;background:#f2fdff}
+.radio-card div{flex:1}
+.radio-card b{display:block;font-size:15px;color:#0b1028}
+.radio-card small{display:block;font-size:12px;color:#64748b;margin-top:2px}
+.radio-card strong{font-size:14px;color:#1e2a78}
+.order-confirmed-card{text-align:center;display:grid;gap:14px;justify-items:center}
+.confirmed-icon{color:#0d9488}
+
+/* Tracking */
+.tracking-form{display:grid;gap:14px}
+.tracking-result{max-width:860px;display:grid;gap:18px}
+.tracking-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.tracking-header h2{margin:4px 0;font:800 26px 'Plus Jakarta Sans';color:#0b1028}
+.tracking-stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 0}
+.tracking-stepper .step{display:grid;justify-items:center;gap:6px;text-align:center;color:#94a3b8}
+.tracking-stepper .step.done{color:#0b1028;font-weight:700}
+.step-dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e2e8f0;color:#64748b;font-size:15px;font-weight:800}
+.tracking-stepper .step.done .step-dot{background:#0b1028;color:#2de2e6}
+.tracking-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tracking-info-box{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:11px;background:#f5fcfe;border:1px solid #d9eff4}
+.tracking-info-box svg{color:#0b91b8;flex-shrink:0}
+.tracking-info-box small{display:block;font-size:12px;color:#64748b}
+.tracking-info-box b{display:block;font-size:15px;color:#0b1028}
+.tracking-history ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.tracking-history li{padding:10px 14px;border-left:3px solid #2de2e6;background:#f8fbfd;border-radius:6px;display:grid;gap:2px}
+.tracking-history li b{font-size:15px;color:#0b1028}
+.tracking-history li span,.tracking-history li small{font-size:12px;color:#64748b}
+
+/* Account */
+.account-auth-card{max-width:460px;display:grid;gap:10px;justify-items:start}
+.account-avatar{border-radius:50%;object-fit:contain;border:2px solid #2de2e6;background:#fff}
+.account-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.account-banner-left{display:flex;align-items:center;gap:16px}
+.account-grid{display:grid;grid-template-columns:360px 1fr;gap:22px;margin-top:22px;align-items:start}
+.bank-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.bank-card{padding:14px;border:1px solid #d8edf2;border-radius:11px;background:#f5fcfe;display:grid;gap:3px}
+.bank-card strong{font-size:20px;color:#0b1028}
+.inline-link{color:#0b7fa5;font-weight:700;text-decoration:underline}
+.footer-social-note{font-size:12px;color:#8fa6c9}
+.footer-legal-links a{color:#b7f7f8}
+
+/* Admin KPIs & Chart */
+.admin-kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi-card{background:#fff;border:1px solid #dcebf3;border-radius:14px;padding:16px;display:grid;gap:6px;box-shadow:0 6px 18px rgba(11,16,40,.04)}
+.kpi-card svg{color:#0b91b8}
+.kpi-card small{font-size:12px;color:#64748b}
+.kpi-card b{font:800 21px 'Plus Jakarta Sans';color:#0b1028}
+.mini-bar-chart{display:grid;gap:12px;margin-top:10px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 44px;gap:12px;align-items:center;font-size:14px;color:#334155}
+.bar-row div{height:12px;background:#edf3f8;border-radius:20px;overflow:hidden}
+.bar-row i{display:block;height:100%;background:#0b91b8;border-radius:20px;min-width:4px}
+
+@media(max-width:1100px){
+  .services-grid,.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc-layout,.account-grid{grid-template-columns:1fr}
+  .calc-summary{position:static}
+}
+@media(max-width:760px){
+  .hero-showcase{height:270px;padding:10px 18px 20px}
+  .hero-floating-stat{display:none}
+  .services-grid,.process-grid,.reviews-grid,.blog-grid,.tracking-summary-grid{grid-template-columns:1fr}
+  .tracking-stepper{grid-template-columns:repeat(5,1fr);gap:4px}
+  .tracking-stepper .step small{font-size:12px}
+  .contact-cta-card{padding:26px 22px}
+  .wa-float span{display:none}
+  .wa-float{padding:13px;right:14px;bottom:14px}
+  .bar-row{grid-template-columns:100px 1fr 32px}
+}
+
+/* SDESAIN launch polish: accessibility, resilient layouts and interaction states */
+:root{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:92px}
+html{min-width:320px;overflow-x:hidden}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(45,226,230,.8);outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.58;transform:none!important}
+::selection{background:rgba(45,226,230,.35);color:#0b1028}
+.site-header{box-shadow:0 5px 24px rgba(11,16,40,.035)}
+.header-inner{min-width:0}
+.brand-logo{max-width:100%;}
+.nav-links a{transition:color .18s ease}
+.header-actions a{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;transition:background .18s ease,color .18s ease}
+.header-actions a:hover{background:#e9fbfd;color:#087fa5}
+.btn,.service-card,.category-card,.product-card,.help-card,.kpi-card{will-change:transform}
+.btn-primary{background:linear-gradient(115deg,#2de2e6 0%,#16b7d0 48%,#1e2a78 100%);box-shadow:0 10px 24px rgba(16,151,181,.2);color:#07152c}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(16,151,181,.28)}
+.btn-outline-light{border:1px solid rgba(183,247,248,.55);color:#f4feff;background:rgba(255,255,255,.06)}
+.hero-futuristic{isolation:isolate}
+.hero-futuristic .hero-copy{padding-right:20px}
+.hero-futuristic .hero-showcase{overflow:hidden;border:1px solid rgba(183,247,248,.32);border-radius:20px;background:rgba(255,255,255,.08);box-shadow:0 24px 70px rgba(0,0,0,.22)}
+.hero-showcase-frame,.hero-showcase-frame img{width:100%;height:100%;display:block}
+.hero-showcase-frame img{object-fit:cover}
+.product-card,.service-card,.category-card,.kpi-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.product-card:hover,.service-card:hover,.category-card:hover{transform:translateY(-4px)}
+.product-image img{display:block}
+.form-note,.calc-notice,.admin-error,.admin-login-error{line-height:1.55}
+input,select,textarea{max-width:100%}
+.page-wrap{min-height:52vh}
+.admin-gate{min-height:100vh}
+.admin-sidebar{position:sticky;top:0;height:100vh;overflow-y:auto}
+.admin-content{width:100%;min-width:0}
+.admin-data-table,.admin-table-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:1100px){
+  .header-inner{gap:12px}
+  .nav-links{gap:9px}
+  .header-actions{gap:7px}
+  .brand-logo-header{width:132px}
+}
+@media(max-width:760px){
+  .header-inner{gap:8px}
+  .brand{min-width:0}
+  .brand-logo-header{width:124px;max-height:34px}
+  .mobile-menu{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:#0b1028;order:4}
+  .mobile-menu:hover{background:#e9fbfd}
+  .nav-links{top:66px;max-height:calc(100vh - 100px);overflow:auto;z-index:35;border-bottom:1px solid #dcebf3}
+  .nav-links.open{display:flex}
+  .header-actions{gap:3px}
+  .header-actions a{width:30px;height:34px}
+  .header-actions svg{width:17px;height:17px}
+  .hero-futuristic{min-height:0}
+  .hero-futuristic .hero-copy{padding:28px 22px 14px}
+  .hero-futuristic .hero-showcase{height:235px;margin:0 16px 18px}
+  .hero-futuristic .hero-showcase-frame img{object-position:center}
+  .trust-strip{overflow:hidden}
+  .admin-sidebar{position:relative;height:auto;top:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin}
+  .admin-sidebar button{flex:0 0 auto}
+  .admin-content{padding:18px 14px 32px}
+  .admin-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-data-table table{min-width:680px}
+}
+@media(max-width:420px){
+  .brand-logo-header{width:108px}
+  .header-actions a:first-child{display:none}
+  .header-actions{gap:1px}
+  .hero-futuristic .hero-showcase{height:205px}
+  .admin-kpi-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi-card{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* SDESAIN readability refinement: typography only; existing layouts and workflows stay intact. */
+:root{font-size:20px}
+body{font-size:20px;line-height:1.6}
+:where(.announcement,.brand-tagline,.nav-links a,.header-actions a,.btn,.eyebrow,.hero-points span,.hero-note,.trust-item b,.trust-item small,.section-heading p,.section-title-row p,.category-card b,.category-card small,.service-card p,.service-link,.process-card p,.review-card p,.review-card small,.blog-card-body p,.blog-body-text p,.faq-item button,.faq-item p,.faq-cat,.contact-cta-card p,.page-banner p,.catalog-sidebar h3,.catalog-sidebar button,.catalog-toolbar input,.catalog-toolbar select,.result-count,.detail-info>p,.variant-fields label,.variant-fields select,.quantity-field,.quantity-field input,.delivery-info-box b,.delivery-info-box p,.upload-label,.upload-label input,.upload-status,.checkbox-inline,.design-upload-box textarea,.cart-row-info b,.cart-row-info small,.cart-row-info strong,.summary-card h3,.summary-card>div,.summary-card p,.checkout-form h3,.radio-card b,.radio-card small,.radio-card strong,.tracking-info-box small,.tracking-info-box b,.tracking-history li b,.tracking-history li span,.tracking-history li small,.admin-sidebar button,.admin-top,.admin-status,.admin-welcome p,.admin-notice p,.admin-notice small,.admin-notice b,.admin-auth-card>p,.admin-auth-back,.admin-login-form label,.admin-login-form input,.admin-login-error,.admin-auth-footnote,.admin-auth-loading,.admin-signout,.admin-module-grid b,.admin-module-grid span,.admin-catalog-head p,.admin-catalog-tabs button,.admin-editor-title h3,.admin-data-table h3,.admin-form-grid label,.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea,.admin-form-grid small,.admin-secondary,.admin-icon-button,.admin-table-scroll th,.admin-table-scroll td,.admin-table-scroll td small,.admin-pill,.admin-success,.admin-error,.admin-order-heading b,.admin-order-heading small,.admin-order-customer span,.admin-order-status,.admin-order-items>div,.admin-order-total,.admin-order-card>p,.safe-note,.image-caption){font-size: max(13px, 0.875rem)}
+:where(p,li){line-height:1.7}
+:where(input,select,textarea){font-size:19px}
+.btn{font-size:19px;padding:13px 18px}
+.nav-links a{font-size:18px}
+.detail-info>p,.blog-body-text p,.content-panel{font-size:19px}
+.variant-image-upload{padding:12px;border:1px dashed #b9dce7;border-radius:10px;background:#f8fdff}
+.variant-image-upload small{display:block;color:#64748b;font-size:16px;font-weight:500}
+.detail-thumbs button{width:82px;height:74px}
+@media(max-width:760px){body{font-size:19px}.nav-links a{font-size:19px}.btn{font-size:18px}.detail-info>p{font-size:19px}}
+.variant-image-upload>label{display:grid;gap:8px;color:#40516e;font-weight:800}
+.variant-image-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.variant-image-preview img{width:64px;height:54px;object-fit:cover;border:1px solid #d8e6ed;border-radius:7px}
+
+
+/* SDESAIN readability adjustment: typography only; layout and behavior unchanged. */
+body { font-size: 16px; line-height: 1.6; }
+button, input, select, textarea { font-size: max(15px, 1em); }
