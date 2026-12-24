@@ -35,7 +35,13 @@ describe('Admin authentication gate', () => {
         return { select: () => ({ eq: () => ({ maybeSingle: mocks.maybeSingle }) }) }
       }
       if (table === 'orders') {
-        return { select: () => ({ order: () => ({ limit: () => Promise.resolve({ data: [], error: null }) }) }) }
+        return {
+          select: () => ({
+            order: () => ({
+              range: () => Promise.resolve({ data: [], error: null }),
+            }),
+          }),
+        }
       }
       return { select: () => Promise.resolve({ count: 0, data: [], error: null }) }
     })
