@@ -185,9 +185,6 @@ export function Checkout() {
     const waUrl = buildWhatsAppUrl(whatsappNumber, message)
     setConfirmedOrder({ number: orderNumber || 'DRAFT-WA', waUrl })
     setSubmitting(false)
-    if (waUrl && !onlineCheckoutEnabled) {
-      window.open(waUrl, '_blank', 'noopener,noreferrer')
-    }
   }
 
   if (confirmedOrder) {
@@ -327,7 +324,7 @@ export function Checkout() {
               : onlineCheckoutEnabled
               ? 'Ajukan Pesanan Sekarang'
               : whatsappNumber
-              ? 'Buat Ringkasan & Kirim WhatsApp'
+              ? 'Buat Ringkasan Pesanan'
               : 'Buat Ringkasan Pesanan'}
           </button>
         </form>
