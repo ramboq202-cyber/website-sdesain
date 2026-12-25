@@ -92,6 +92,16 @@ export function ProductDetail() {
   }
 
   const selected = Object.fromEntries(p.options.map(o => [o.label, variant[o.label] || o.values[0]]))
+  const stickerMaterialLabel = selected['Bahan Stiker'] || selected['Bahan'] || selected['Material'] || ''
+  const stickerSizeValue = isStickerCustom ? stickerSizeLabel : (selected['Ukuran'] || selected['Ukuran stiker'] || '')
+  const normalizedStickerSize = stickerSizeValue.toLocaleLowerCase('id-ID').replace(/\\s+/g, ' ').replace(/x/g, '×').trim()
+  const stickerSheetValue = isStickerCustom ? stickerSheet : 'A4'
+  const stickerPriceRule = (settings.calculator_config.sticker.price_rules || []).find(rule =>
+    rule.material.trim().toLocaleLowerCase('id-ID') === stickerMaterialLabel.trim().toLocaleLowerCase('id-ID') &&
+    rule.size.toLocaleLowerCase('id-ID').replace(/\\s+/g, ' ').replace(/x/g, '×').trim() === normalizedStickerSize &&
+    rule.sheet === stickerSheetValue
+  )
+  const hasStickerPrice = Number(stickerPriceRule?.price_per_sheet) > 0
   const estimatedTotal = calculateIndicativeLineTotal(p, quantity, selected)
   const waNumber = resolveWhatsappNumber(settings.contact_public)
   const stickerSizeLabel = stickerSize === 'Custom' ? `${customWidth || '?'} × ${customHeight || '?'} cm (custom)` : stickerSize
@@ -196,7 +206,11 @@ export function ProductDetail() {
           <span className="eyebrow">{p.category}</span>
           <h1>{p.name}</h1>
           <p>{p.description}</p>
-          <strong className="detail-price">{isStickerCustom ? 'Konfirmasi harga ke admin' : getProductPriceLabel(p)}</strong>
+          <strong className="detail-price">{p.category.toLocaleLowerCase('id-ID').includes('stiker') && hasStickerPrice
+            ? `${formatRupiah(Number(stickerPriceRule?.price_per_sheet))} / lembar ${stickerSheetValue}`
+            : isStickerCustom || p.category.toLocaleLowerCase('id-ID').includes('stiker')
+              ? 'Konfirmasi harga ke admin'
+              : getProductPriceLabel(p)}</strong>
           {!isStickerCustom && p.priceKnown !== false && (
             <p className="selected-price-estimate">
               Estimasi untuk {quantity} {p.quantityUnit}: <b>{formatRupiah(estimatedTotal)}</b>
