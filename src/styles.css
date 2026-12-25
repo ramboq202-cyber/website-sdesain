@@ -484,3 +484,24 @@ button, input, select, textarea { font-size: max(15px, 1em); }
 .sticker-admin-note svg{flex:0 0 auto;margin-top:2px}.sticker-admin-note b{font-size:13px}.sticker-admin-note p{margin:4px 0 0;font-size:12px;line-height:1.55;color:#62758a}
 @media(max-width:900px){.detail-layout:has(.sticker-config-panel){grid-template-columns:1fr;gap:24px}.sticker-detail-image{height:300px}}
 @media(max-width:520px){.sticker-config-panel{padding:15px}.sticker-material-grid{grid-template-columns:1fr}.sticker-config-grid{grid-template-columns:1fr}.sticker-detail-image{height:260px}}
+
+
+/* Product imagery refinement: show the complete product without cropping. */
+.product-image{height:220px;background:#fff;padding:10px}
+.product-image img{width:100%;height:100%;object-fit:contain;object-position:center;padding:4px}
+.catalog-content .product-grid{align-items:stretch}
+.detail-image{height:370px;background:#fff}
+.detail-image img{width:100%;height:100%;object-fit:contain;object-position:center;padding:18px}
+.detail-thumbs button img{width:100%;height:100%;object-fit:contain;background:#fff}
+.variant-option-field{display:grid;gap:9px;min-width:0}
+.variant-option-title{font-size:14px;color:#273452}
+.variant-visual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.variant-visual-grid button{min-width:0;display:grid;gap:7px;padding:9px;border:1px solid #dfe9ef;border-radius:12px;background:#fff;text-align:left;color:#172342;transition:border-color .18s,box-shadow .18s,background .18s}
+.variant-visual-grid button.selected{border-color:#12b9ce;background:#f0fdff;box-shadow:0 0 0 2px #2de2e633}
+.variant-visual-image{height:86px;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#f4fbfd}
+.variant-visual-image img{width:100%;height:100%;object-fit:contain;padding:5px}
+.variant-visual-image>span{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#dffaff;color:#087fa5;font-weight:900}
+.variant-visual-name{font-weight:800;font-size:13px}
+.variant-visual-grid button small{font-size:11px;color:#718098}
+@media(max-width:760px){.product-image{height:160px}.detail-image{height:290px}.variant-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.product-image{height:140px}.detail-image{height:260px}}
