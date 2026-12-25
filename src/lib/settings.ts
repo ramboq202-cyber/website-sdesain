@@ -161,7 +161,12 @@ export const defaultSiteSettings: SiteSettings = {
     pricing_confirmed: false,
     notice: 'Tarif awal pada kalkulator bersifat konfigurasi sementara (draft) yang dapat diubah sepenuhnya oleh admin tanpa mengubah kode.',
     sticker: {
-      sheet_width_cm: 30, sheet_height_cm: 45, margin_cm: 1, min_order_qty: 50,
+      sheet_width_cm: 30, sheet_height_cm: 45, margin_cm: 1, min_order_qty: 1,
+      price_rules: [
+        { material: 'Chromo', size: '3 × 3 cm', sheet: 'A4', price_per_sheet: 18500 },
+        { material: 'Chromo', size: '5 × 5 cm', sheet: 'A4', price_per_sheet: 21000 },
+        { material: 'Vinyl', size: '5 × 5 cm', sheet: 'A4', price_per_sheet: 24500 },
+      ],
       types: [
         { id: 'die-cut', label: 'Die Cut (Putus)', multiplier: 1.15 },
         { id: 'kiss-cut', label: 'Kiss Cut (Lembaran)', multiplier: 1.0 },
