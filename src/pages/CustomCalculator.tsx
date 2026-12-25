@@ -29,7 +29,10 @@ export function CustomCalculator() {
   const [stickerMaterial, setStickerMaterial] = useState(stickerCfg.materials[0]?.id || 'chromo')
   const [stickerWidth, setStickerWidth] = useState(5)
   const [stickerHeight, setStickerHeight] = useState(5)
-  const [stickerQty, setStickerQty] = useState(Math.max(50, stickerCfg.min_order_qty || 50))
+  const [stickerQty, setStickerQty] = useState(1)
+  const [stickerSheet, setStickerSheet] = useState<'A4' | 'A3'>('A4')
+  const [stickerOrderUnit, setStickerOrderUnit] = useState<'pcs' | 'lembar'>('lembar')
+  const [stickerCustomSize, setStickerCustomSize] = useState(false)
   const [stickerPrintMode, setStickerPrintMode] = useState(stickerCfg.print_modes[0]?.id || 'full-color')
   const [stickerFinish, setStickerFinish] = useState(stickerCfg.finishing[0]?.id || 'none')
   const [stickerCut, setStickerCut] = useState(stickerCfg.cutting[0]?.id || 'kotak')
@@ -98,7 +101,9 @@ export function CustomCalculator() {
         `- Tipe: ${typeLabel}`,
         `- Bahan: ${matLabel}`,
         `- Ukuran: ${stickerWidth} x ${stickerHeight} cm`,
-        `- Jumlah: ${stickerResult.effectiveQuantity} pcs (~${stickerResult.sheetsNeeded} lembar, ${stickerResult.piecesPerSheet} pcs/lembar)`,
+        `- Ukuran kertas: ${stickerSheet}`,
+      `- Jumlah: ${stickerQty} ${stickerOrderUnit}`,
+      '- Kapasitas per lembar dan harga: konfirmasi admin',
         `- Cetak: ${printLabel} | Finishing: ${finLabel} | Cutting: ${cutLabel}`,
         stickerResult.priceConfigured
           ? `- Estimasi sementara: ${formatRupiah(stickerResult.estimatedTotal)}`
@@ -139,21 +144,21 @@ export function CustomCalculator() {
       id: `custom-sticker-${stickerMaterial}-${stickerType}`,
       name: `Stiker Custom (${variant.Tipe} — ${variant.Bahan})`,
       category: 'Stiker & Label',
-      price: stickerResult.priceConfigured ? stickerResult.unitPriceEstimate : 0,
+      price: 0,
       priceKnown: stickerResult.priceConfigured,
       pricingType: stickerResult.priceConfigured ? 'calculator' : 'quote',
       availability: 'available',
       unit: 'pcs',
       description: `Konfigurasi stiker custom ${stickerWidth} × ${stickerHeight} cm`,
       image: '/assets/brand/logo-bulat.webp',
-      minOrder: stickerCfg.min_order_qty || 1,
+      minOrder: 1,
       pricingQuantity: 1,
       quantityUnit: 'pcs',
       options: [],
     }
-    addToCart(customProduct, stickerResult.effectiveQuantity, variant, {
+    addToCart(customProduct, stickerQty, { ...variant, 'Ukuran kertas': stickerSheet, 'Satuan pesanan': stickerOrderUnit }, {
       designNote: designNote.trim() || undefined,
-      customEstimate: stickerResult.priceConfigured ? stickerResult.estimatedTotal : undefined,
+      customEstimate: undefined,
     })
     nav('/keranjang')
   }
@@ -256,6 +261,24 @@ export function CustomCalculator() {
                 </select>
               </label>
               <label>
+                Ukuran kertas
+                <select value={stickerSheet} onChange={e => setStickerSheet(e.target.value as 'A4' | 'A3')}>
+                  <option value="A4">A4 (21 × 29,7 cm)</option><option value="A3">A3 (29,7 × 42 cm)</option>
+                </select>
+              </label>
+              <label>
+                Satuan pesanan
+                <select value={stickerOrderUnit} onChange={e => setStickerOrderUnit(e.target.value as 'pcs' | 'lembar')}>
+                  <option value="lembar">Lembar</option><option value="pcs">Pcs</option>
+                </select>
+              </label>
+              <label>
+                Ukuran stiker
+                <select value={stickerCustomSize ? 'custom' : 'preset'} onChange={e => setStickerCustomSize(e.target.value === 'custom')}>
+                  <option value="preset">Gunakan ukuran di bawah</option><option value="custom">Ukuran custom</option>
+                </select>
+              </label>
+              <label>
                 Lebar (cm)
                 <input type="number" min="1" step="0.1" value={stickerWidth} onChange={e => setStickerWidth(Number(e.target.value))} />
               </label>
@@ -264,8 +287,8 @@ export function CustomCalculator() {
                 <input type="number" min="1" step="0.1" value={stickerHeight} onChange={e => setStickerHeight(Number(e.target.value))} />
               </label>
               <label>
-                Jumlah (min. {stickerCfg.min_order_qty} pcs)
-                <input type="number" min={stickerCfg.min_order_qty} step="1" value={stickerQty} onChange={e => setStickerQty(Number(e.target.value))} />
+                Jumlah (minimal 1 lembar)
+                <input type="number" min="1" step="1" value={stickerQty} onChange={e => setStickerQty(Math.max(1, Math.floor(Number(e.target.value) || 1)))} />
               </label>
               <label>
                 Finishing / laminasi
@@ -292,10 +315,11 @@ export function CustomCalculator() {
               <p className="admin-error" role="alert">{stickerResult.error}</p>
             ) : (
               <>
-                <div><span>Jumlah dihitung</span><b>{stickerResult.effectiveQuantity} pcs</b></div>
-                <div><span>Kapasitas per lembar</span><b>{stickerResult.piecesPerSheet} pcs</b></div>
-                <div><span>Estimasi lembar</span><b>{stickerResult.sheetsNeeded} lembar</b></div>
-                {stickerResult.priceConfigured ? (
+                <div><span>Ukuran kertas</span><b>{stickerSheet}</b></div>
+                <div><span>Ukuran stiker</span><b>{stickerWidth} × {stickerHeight} cm</b></div>
+                <div><span>Jumlah pesanan</span><b>{stickerQty} {stickerOrderUnit}</b></div>
+                <div><span>Kapasitas per lembar</span><b>Konfirmasi Admin</b></div>
+                {false && stickerResult.priceConfigured ? (
                   <>
                     <div><span>Subtotal</span><b>{formatRupiah(stickerResult.baseSubtotal)}</b></div>
                     {stickerResult.discountPercent > 0 && (
@@ -308,8 +332,8 @@ export function CustomCalculator() {
                 ) : (
                   <>
                     <hr />
-                    <div className="summary-total"><span>Estimasi Harga</span><b>Menunggu Tarif Admin</b></div>
-                    <p>Tarif bahan ini belum diisi di Dashboard Admin. Anda tetap dapat memasukkan spesifikasi ke keranjang atau meminta penawaran resmi.</p>
+                    <div className="summary-total"><span>Harga</span><b>Konfirmasi Admin</b></div>
+                    <p>Harga dan kapasitas setiap ukuran/bahan belum ditetapkan. Tim SDESAIN akan mengonfirmasi penawaran sebelum produksi.</p>
                   </>
                 )}
                 <div className="calc-actions">
