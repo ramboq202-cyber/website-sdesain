@@ -105,7 +105,7 @@ export function ProductDetail() {
   const hasStickerPrice = Number(stickerPriceRule?.price_per_sheet) > 0
   const estimatedTotal = calculateIndicativeLineTotal(p, quantity, selected)
   const waNumber = resolveWhatsappNumber(settings.contact_public)
-  const stickerSummary = `Permintaan Stiker Custom SDESAIN\\nBahan: ${selected['Bahan Stiker'] || selected['Bahan'] || 'Belum dipilih'}\\nUkuran kertas: ${stickerSheet}\\nUkuran stiker: ${stickerSizeLabel}\\nJumlah: ${quantity} ${orderUnit}\\nHarga dan kapasitas per lembar: mohon konfirmasi admin.`
+  const stickerSummary = `Permintaan Stiker Custom SDESAIN\\nBahan: ${stickerMaterialLabel || 'Belum dipilih'}\\nUkuran kertas: ${stickerSheet}\\nUkuran stiker: ${stickerSizeLabel}\\nJumlah: ${quantity} ${orderUnit}\\n${hasStickerPrice ? `Harga per lembar: ${formatRupiah(Number(stickerPriceRule?.price_per_sheet))}` : 'Harga: mohon konfirmasi admin.'}\\nKapasitas per lembar: mohon konfirmasi admin.`
   const stickerWaUrl = buildWhatsAppUrl(waNumber, stickerSummary)
   const selectedImageGroup = p.options.find(option => (option.valueImages?.[selected[option.label]] || []).length > 0)
   const displayGallery = selectedImageGroup ? (selectedImageGroup.valueImages?.[selected[selectedImageGroup.label]] || []) : gallery
