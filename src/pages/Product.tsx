@@ -145,7 +145,8 @@ export function ProductDetail() {
   function handleAdd(goToCheckout: boolean) {
     if (!p) return
     const cartVariant = isStickerCustom ? { ...selected, 'Ukuran kertas': stickerSheet, 'Ukuran stiker': stickerSizeLabel, 'Satuan pesanan': orderUnit } : selected
-    addToCart(p, quantity, cartVariant, {
+    const cartProduct = isStickerCustom ? { ...p, minOrder: 1, quantityUnit: orderUnit, unit: orderUnit, price: 0, priceKnown: false, pricingType: 'quote' as const } : p
+    addToCart(cartProduct, quantity, cartVariant, {
       designNote: designNote.trim() || undefined,
       designFileName: designFileName || undefined,
       designStoragePath: designStoragePath || undefined,
