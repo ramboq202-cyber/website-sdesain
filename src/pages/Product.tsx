@@ -208,11 +208,13 @@ export function ProductDetail() {
             <section className="sticker-config-panel" aria-label="Konfigurasi Stiker Custom">
               <div className="sticker-config-heading"><span className="eyebrow">PILIH SPESIFIKASI</span><h2>Atur Stiker Custom</h2><p>Harga dan kapasitas produksi dikonfirmasi admin sebelum pesanan diproses.</p></div>
               <div className="sticker-material-grid">
-                {p.options.flatMap(o => o.values.map(value => (
-                  <button type="button" key={value} className={selected[o.label] === value ? 'selected' : ''} onClick={() => setVariant(v => ({ ...v, [o.label]: value }))}>
-                    <span className="material-swatch" aria-hidden="true">{value === 'Chromo' ? 'C' : value === 'Vinyl' ? 'V' : 'T'}</span><b>{value}</b><small>Pilih bahan</small>
+                {p.options.flatMap(o => o.values.map(value => {
+                  const image = o.valueImages?.[value]?.[0]
+                  return <button type="button" key={value} className={selected[o.label] === value ? 'selected' : ''} onClick={() => setVariant(v => ({ ...v, [o.label]: value }))}>
+                    {image ? <span className="material-photo"><img src={image} alt={value} loading="lazy" /></span> : <span className="material-swatch" aria-hidden="true">{value === 'Chromo' ? 'C' : value === 'Vinyl' ? 'V' : 'T'}</span>}
+                    <b>{value}</b><small>{selected[o.label] === value ? 'Dipilih' : 'Pilih bahan'}</small>
                   </button>
-                )))}
+                }))}
               </div>
               <div className="sticker-config-grid">
                 <label>Ukuran kertas
