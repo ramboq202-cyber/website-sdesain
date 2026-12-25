@@ -95,11 +95,12 @@ export function ProductDetail() {
   const selected = Object.fromEntries(p.options.map(o => [o.label, variant[o.label] || o.values[0]]))
   const stickerMaterialLabel = selected['Bahan Stiker'] || selected['Bahan'] || selected['Material'] || ''
   const stickerSizeValue = isStickerCustom ? stickerSizeLabel : (selected['Ukuran'] || selected['Ukuran stiker'] || '')
-  const normalizedStickerSize = stickerSizeValue.toLocaleLowerCase('id-ID').replace(/\\s+/g, ' ').replace(/x/g, '×').trim()
+  const normalizeStickerSize = (value: string) => value.toLocaleLowerCase('id-ID').replace(/cm/g, '').replace(/\s+/g, '').replace(/x/g, '×').trim()
+  const normalizedStickerSize = normalizeStickerSize(stickerSizeValue)
   const stickerSheetValue = isStickerCustom ? stickerSheet : 'A4'
   const stickerPriceRule = (settings.calculator_config.sticker.price_rules || []).find(rule =>
     rule.material.trim().toLocaleLowerCase('id-ID') === stickerMaterialLabel.trim().toLocaleLowerCase('id-ID') &&
-    rule.size.toLocaleLowerCase('id-ID').replace(/\\s+/g, ' ').replace(/x/g, '×').trim() === normalizedStickerSize &&
+    normalizeStickerSize(rule.size) === normalizedStickerSize &&
     rule.sheet === stickerSheetValue
   )
   const hasStickerPrice = Number(stickerPriceRule?.price_per_sheet) > 0
