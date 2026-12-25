@@ -91,6 +91,7 @@ export function ProductDetail() {
     )
   }
 
+  const stickerSizeLabel = stickerSize === 'Custom' ? `${customWidth || '?'} × ${customHeight || '?'} cm (custom)` : stickerSize
   const selected = Object.fromEntries(p.options.map(o => [o.label, variant[o.label] || o.values[0]]))
   const stickerMaterialLabel = selected['Bahan Stiker'] || selected['Bahan'] || selected['Material'] || ''
   const stickerSizeValue = isStickerCustom ? stickerSizeLabel : (selected['Ukuran'] || selected['Ukuran stiker'] || '')
@@ -104,7 +105,6 @@ export function ProductDetail() {
   const hasStickerPrice = Number(stickerPriceRule?.price_per_sheet) > 0
   const estimatedTotal = calculateIndicativeLineTotal(p, quantity, selected)
   const waNumber = resolveWhatsappNumber(settings.contact_public)
-  const stickerSizeLabel = stickerSize === 'Custom' ? `${customWidth || '?'} × ${customHeight || '?'} cm (custom)` : stickerSize
   const stickerSummary = `Permintaan Stiker Custom SDESAIN\\nBahan: ${selected['Bahan Stiker'] || selected['Bahan'] || 'Belum dipilih'}\\nUkuran kertas: ${stickerSheet}\\nUkuran stiker: ${stickerSizeLabel}\\nJumlah: ${quantity} ${orderUnit}\\nHarga dan kapasitas per lembar: mohon konfirmasi admin.`
   const stickerWaUrl = buildWhatsAppUrl(waNumber, stickerSummary)
   const selectedImageGroup = p.options.find(option => (option.valueImages?.[selected[option.label]] || []).length > 0)
