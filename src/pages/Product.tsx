@@ -252,8 +252,13 @@ export function ProductDetail() {
             <>
               {p.options.length > 0 && <div className="variant-fields">{p.options.map(o => (
                 <div className="variant-option-field" key={o.label}>
-                  <b className="variant-option-title">{o.label}</b>
                   {/bahan/i.test(o.label) ? (
+                    <>
+                    <label className="variant-option-title">{o.label}
+                      <select className="variant-accessible-select" value={selected[o.label]} onChange={e => setVariant(v => ({ ...v, [o.label]: e.target.value }))}>
+                        {o.values.map(value => <option key={value} value={value}>{value}</option>)}
+                      </select>
+                    </label>
                     <div className="variant-visual-grid">
                       {o.values.map(value => {
                         const image = o.valueImages?.[value]?.[0]
@@ -264,8 +269,12 @@ export function ProductDetail() {
                         </button>
                       })}
                     </div>
+                    </>
                   ) : (
+                    <>
+                    <b className="variant-option-title">{o.label}</b>
                     <select value={selected[o.label]} onChange={e => setVariant(v => ({ ...v, [o.label]: e.target.value }))}>{o.values.map(v => <option key={v} value={v}>{v}</option>)}</select>
+                    </>
                   )}
                 </div>
               ))}</div>}
