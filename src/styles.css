@@ -464,3 +464,23 @@ body{font-size:20px;line-height:1.6}
 /* SDESAIN readability adjustment: typography only; layout and behavior unchanged. */
 body { font-size: 16px; line-height: 1.6; }
 button, input, select, textarea { font-size: max(15px, 1em); }
+
+/* Stiker Custom product detail: compact gallery and clear configuration cards */
+.detail-layout:has(.sticker-config-panel){grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:38px;align-items:start}
+.sticker-detail-image{height:360px;max-width:100%;border-radius:16px;background:#eef8fa}
+.sticker-detail-image img{object-fit:contain;padding:14px}
+.sticker-config-panel{margin-top:22px;padding:20px;border:1px solid #dcecf1;border-radius:16px;background:#fff;box-shadow:0 10px 28px #1738680a}
+.sticker-config-heading h2{margin:6px 0;color:#0b1028;font:800 22px 'Plus Jakarta Sans'}
+.sticker-config-heading p{margin:0 0 16px;color:#718098;font-size:13px;line-height:1.6}
+.sticker-material-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.sticker-material-grid button{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #dfeaf0;border-radius:12px;padding:10px;background:#fff;color:#1a2748;min-width:0}
+.sticker-material-grid button.selected{border-color:#16b8ce;background:#effdff;box-shadow:0 0 0 2px #2de2e633}
+.material-swatch{width:34px;height:34px;flex:0 0 34px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#d9f8ff,#b7f7f8);color:#087da5;font-weight:900}
+.sticker-material-grid b,.sticker-material-grid small{display:block}.sticker-material-grid b{font-size:13px}.sticker-material-grid small{font-size:10px;color:#8793a8;margin-top:3px}
+.sticker-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.sticker-config-grid label{display:grid;gap:7px;font-size:13px;font-weight:800;color:#273452}
+.sticker-config-grid input,.sticker-config-grid select{width:100%;min-width:0;border:1px solid #dfe9ef;border-radius:9px;padding:11px;background:#fff;color:#172342}
+.sticker-admin-note{display:flex;gap:11px;margin-top:16px;padding:13px;border:1px solid #bcecf0;border-radius:11px;background:#f0fdff;color:#087b9e}
+.sticker-admin-note svg{flex:0 0 auto;margin-top:2px}.sticker-admin-note b{font-size:13px}.sticker-admin-note p{margin:4px 0 0;font-size:12px;line-height:1.55;color:#62758a}
+@media(max-width:900px){.detail-layout:has(.sticker-config-panel){grid-template-columns:1fr;gap:24px}.sticker-detail-image{height:300px}}
+@media(max-width:520px){.sticker-config-panel{padding:15px}.sticker-material-grid{grid-template-columns:1fr}.sticker-config-grid{grid-template-columns:1fr}.sticker-detail-image{height:260px}}
