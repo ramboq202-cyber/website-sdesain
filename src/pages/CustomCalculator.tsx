@@ -144,8 +144,8 @@ export function CustomCalculator() {
       name: `Stiker Custom (${variant.Tipe} — ${variant.Bahan})`,
       category: 'Stiker & Label',
       price: 0,
-      priceKnown: stickerResult.priceConfigured,
-      pricingType: stickerResult.priceConfigured ? 'calculator' : 'quote',
+      priceKnown: false,
+      pricingType: 'quote',
       availability: 'available',
       unit: 'pcs',
       description: `Konfigurasi stiker custom ${stickerWidth} × ${stickerHeight} cm`,
@@ -237,7 +237,7 @@ export function CustomCalculator() {
               <label>
                 Mode perhitungan
                 <select value={pricingMode} onChange={e => setPricingMode(e.target.value as StickerPricingMode)}>
-                  <option value="per_sheet">Per Lembar ({stickerCfg.sheet_width_cm} × {stickerCfg.sheet_height_cm} cm)</option>
+                  <option value="per_sheet">Per Lembar (A4 / A3)</option>
                   <option value="per_piece">Per Pcs</option>
                 </select>
               </label>
