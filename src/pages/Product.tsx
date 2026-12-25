@@ -2,14 +2,14 @@ import { useEffect, useState, type ChangeEvent } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import {
   Heart, ShoppingCart, CheckCircle2, ChevronRight, Upload, Calculator,
-  Truck, Sparkles, ArrowRight,
+  Truck, Sparkles, ArrowRight, MessageCircle,
 } from 'lucide-react'
 import { calculateIndicativeLineTotal, formatRupiah, getProductPriceLabel, isProductOrderable } from '../data'
 import { useCatalog } from '../lib/catalog'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 import { useShop } from '../store'
 import { usePageSeo } from '../lib/seo'
-import { useSiteSettings } from '../lib/settings'
+import { buildWhatsAppUrl, resolveWhatsappNumber, useSiteSettings } from '../lib/settings'
 
 const ALLOWED_DESIGN_TYPES = [
   'image/jpeg', 'image/png', 'image/webp', 'application/pdf',
@@ -22,6 +22,7 @@ export function ProductDetail() {
   const { settings } = useSiteSettings()
   const { products, loading, error } = useCatalog()
   const p = products.find(x => x.id === id)
+  const isStickerCustom = p?.name?.toLowerCase() === 'stiker custom'
   const { addToCart, toggleWishlist, wishlist } = useShop()
   const nav = useNavigate()
   const [quantity, setQuantity] = useState(p?.minOrder || 1)
@@ -35,6 +36,11 @@ export function ProductDetail() {
   const [uploadStatus, setUploadStatus] = useState('')
   const [uploadError, setUploadError] = useState('')
   const [uploading, setUploading] = useState(false)
+  const [stickerSheet, setStickerSheet] = useState<'A4' | 'A3'>('A4')
+  const [stickerSize, setStickerSize] = useState('5 × 5 cm')
+  const [customWidth, setCustomWidth] = useState('')
+  const [customHeight, setCustomHeight] = useState('')
+  const [orderUnit, setOrderUnit] = useState<'pcs' | 'lembar'>('lembar')
 
   usePageSeo({
     title: p ? `${p.name} — ${settings.site_general.brand_name}` : `Detail Produk — ${settings.site_general.brand_name}`,
@@ -45,7 +51,7 @@ export function ProductDetail() {
 
   useEffect(() => {
     if (!p) return
-    setQuantity(p.minOrder)
+    setQuantity(p.name.toLowerCase() === 'stiker custom' ? 1 : p.minOrder)
     setActiveImage(p.image)
     setGallery([p.image])
     if (!supabase || !isSupabaseConfigured || !/^[0-9a-f-]{36}$/i.test(p.id)) return
@@ -87,6 +93,10 @@ export function ProductDetail() {
 
   const selected = Object.fromEntries(p.options.map(o => [o.label, variant[o.label] || o.values[0]]))
   const estimatedTotal = calculateIndicativeLineTotal(p, quantity, selected)
+  const waNumber = resolveWhatsappNumber(settings.contact_public)
+  const stickerSizeLabel = stickerSize === 'Custom' ? `${customWidth || '?'} × ${customHeight || '?'} cm (custom)` : stickerSize
+  const stickerSummary = `Permintaan Stiker Custom SDESAIN\\nBahan: ${selected['Bahan Stiker'] || selected['Bahan'] || 'Belum dipilih'}\\nUkuran kertas: ${stickerSheet}\\nUkuran stiker: ${stickerSizeLabel}\\nJumlah: ${quantity} ${orderUnit}\\nHarga dan kapasitas per lembar: mohon konfirmasi admin.`
+  const stickerWaUrl = buildWhatsAppUrl(waNumber, stickerSummary)
   const selectedImageGroup = p.options.find(option => (option.valueImages?.[selected[option.label]] || []).length > 0)
   const displayGallery = selectedImageGroup ? (selectedImageGroup.valueImages?.[selected[selectedImageGroup.label]] || []) : gallery
   const related = products.filter(item => item.id !== p.id && item.category === p.category).slice(0, 4)
@@ -134,7 +144,8 @@ export function ProductDetail() {
 
   function handleAdd(goToCheckout: boolean) {
     if (!p) return
-    addToCart(p, quantity, selected, {
+    const cartVariant = isStickerCustom ? { ...selected, 'Ukuran kertas': stickerSheet, 'Ukuran stiker': stickerSizeLabel, 'Satuan pesanan': orderUnit } : selected
+    addToCart(p, quantity, cartVariant, {
       designNote: designNote.trim() || undefined,
       designFileName: designFileName || undefined,
       designStoragePath: designStoragePath || undefined,
@@ -152,7 +163,7 @@ export function ProductDetail() {
       </nav>
       <div className="detail-layout">
         <div className="detail-media-column">
-          <div className="detail-image">
+          <div className={`detail-image${isStickerCustom ? ' sticker-detail-image' : ''}`}>
             <img src={activeImage || p.image} alt={`Contoh visual ${p.name}`} />
             <span className="image-caption">{selectedImageGroup ? `Varian: ${selected[selectedImageGroup.label]}` : 'Referensi visual produk'}</span>
           </div>
@@ -184,40 +195,47 @@ export function ProductDetail() {
           <span className="eyebrow">{p.category}</span>
           <h1>{p.name}</h1>
           <p>{p.description}</p>
-          <strong className="detail-price">{getProductPriceLabel(p)}</strong>
-          {p.priceKnown !== false && (
+          <strong className="detail-price">{isStickerCustom ? 'Konfirmasi harga ke admin' : getProductPriceLabel(p)}</strong>
+          {!isStickerCustom && p.priceKnown !== false && (
             <p className="selected-price-estimate">
               Estimasi untuk {quantity} {p.quantityUnit}: <b>{formatRupiah(estimatedTotal)}</b>
               {p.options.some(o => Object.values(o.priceDeltas || {}).some(value => value !== 0)) ? ' (termasuk penyesuaian opsi)' : ''}
             </p>
           )}
 
-          {p.options.length > 0 && (
-            <div className="variant-fields">
-              {p.options.map(o => (
-                <label key={o.label}>
-                  {o.label}
-                  <select
-                    value={selected[o.label]}
-                    onChange={e => setVariant(v => ({ ...v, [o.label]: e.target.value }))}
-                  >
-                    {o.values.map(v => <option key={v} value={v}>{v}</option>)}
-                  </select>
+          {isStickerCustom ? (
+            <section className="sticker-config-panel" aria-label="Konfigurasi Stiker Custom">
+              <div className="sticker-config-heading"><span className="eyebrow">PILIH SPESIFIKASI</span><h2>Atur Stiker Custom</h2><p>Harga dan kapasitas produksi dikonfirmasi admin sebelum pesanan diproses.</p></div>
+              <div className="sticker-material-grid">
+                {p.options.flatMap(o => o.values.map(value => (
+                  <button type="button" key={value} className={selected[o.label] === value ? 'selected' : ''} onClick={() => setVariant(v => ({ ...v, [o.label]: value }))}>
+                    <span className="material-swatch" aria-hidden="true">{value === 'Chromo' ? 'C' : value === 'Vinyl' ? 'V' : 'T'}</span><b>{value}</b><small>Pilih bahan</small>
+                  </button>
+                )))}
+              </div>
+              <div className="sticker-config-grid">
+                <label>Ukuran kertas
+                  <select value={stickerSheet} onChange={e => setStickerSheet(e.target.value as 'A4' | 'A3')}><option value="A4">A4 (21 × 29,7 cm)</option><option value="A3">A3 (29,7 × 42 cm)</option></select>
                 </label>
-              ))}
-            </div>
+                <label>Ukuran stiker
+                  <select value={stickerSize} onChange={e => setStickerSize(e.target.value)}>{['2 × 2 cm','3 × 3 cm','4 × 4 cm','5 × 5 cm','6 × 6 cm','7 × 7 cm','8 × 8 cm','Custom'].map(v => <option key={v}>{v}</option>)}</select>
+                </label>
+                {stickerSize === 'Custom' && <><label>Lebar (cm)<input type="number" min="0.1" step="0.1" value={customWidth} onChange={e => setCustomWidth(e.target.value)} placeholder="Masukkan lebar" /></label><label>Tinggi (cm)<input type="number" min="0.1" step="0.1" value={customHeight} onChange={e => setCustomHeight(e.target.value)} placeholder="Masukkan tinggi" /></label></>}
+                <label>Satuan pesanan
+                  <select value={orderUnit} onChange={e => setOrderUnit(e.target.value as 'pcs' | 'lembar')}><option value="lembar">Lembar</option><option value="pcs">Pcs</option></select>
+                </label>
+                <label>Jumlah (minimal 1 lembar)
+                  <input type="number" min="1" step="1" value={quantity} onChange={e => setQuantity(Math.max(1, Math.floor(Number(e.target.value) || 1)))} />
+                </label>
+              </div>
+              <div className="sticker-admin-note"><MessageCircle size={18}/><div><b>Kapasitas dan harga dikonfirmasi admin</b><p>Jumlah pcs per lembar, kebutuhan lembar, dan harga belum ditampilkan sampai spesifikasi produksi diverifikasi.</p></div></div>
+            </section>
+          ) : (
+            <>
+              {p.options.length > 0 && <div className="variant-fields">{p.options.map(o => <label key={o.label}>{o.label}<select value={selected[o.label]} onChange={e => setVariant(v => ({ ...v, [o.label]: e.target.value }))}>{o.values.map(v => <option key={v} value={v}>{v}</option>)}</select></label>)}</div>}
+              <label className="quantity-field">Jumlah (minimum {p.minOrder} {p.quantityUnit})<input type="number" min={p.minOrder} step="1" value={quantity} onChange={e => setQuantity(Math.max(p.minOrder, Math.floor(Number(e.target.value) || p.minOrder)))}/></label>
+            </>
           )}
-
-          <label className="quantity-field">
-            Jumlah (minimum {p.minOrder} {p.quantityUnit})
-            <input
-              type="number"
-              min={p.minOrder}
-              step="1"
-              value={quantity}
-              onChange={e => setQuantity(Math.max(p.minOrder, Math.floor(Number(e.target.value) || p.minOrder)))}
-            />
-          </label>
 
           {p.pricingType === 'calculator' && (
             <Link to="/custom" className="calc-inline-banner">
@@ -253,6 +271,7 @@ export function ProductDetail() {
           </div>
 
           <div className="detail-actions">
+            {isStickerCustom && stickerWaUrl ? <a className="btn btn-whatsapp" href={stickerWaUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Konfirmasi ke Admin</a> : null}
             {isProductOrderable(p) ? (
               <>
                 <button type="button" className="btn btn-primary" onClick={() => handleAdd(false)}>
