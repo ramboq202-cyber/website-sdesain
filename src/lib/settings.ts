@@ -29,8 +29,10 @@ export type PaymentInstructionsConfig = {
   manual_transfer_enabled: boolean; banks: BankAccount[]; gateway_ready: boolean; gateway_provider: string; note: string
 }
 
+export type StickerPriceRule = { material: string; size: string; sheet: 'A4' | 'A3'; price_per_sheet: number | null }
 export type StickerCalculatorConfig = {
   sheet_width_cm: number; sheet_height_cm: number; margin_cm: number; min_order_qty: number
+  price_rules?: StickerPriceRule[]
   types: { id: string; label: string; multiplier: number }[]
   materials: { id: string; label: string; price_per_sheet: number; price_per_piece: number }[]
   finishing: { id: string; label: string; extra_per_sheet: number; extra_per_piece: number }[]
