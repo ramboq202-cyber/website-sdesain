@@ -233,7 +233,25 @@ export function ProductDetail() {
             </section>
           ) : (
             <>
-              {p.options.length > 0 && <div className="variant-fields">{p.options.map(o => <label key={o.label}>{o.label}<select value={selected[o.label]} onChange={e => setVariant(v => ({ ...v, [o.label]: e.target.value }))}>{o.values.map(v => <option key={v} value={v}>{v}</option>)}</select></label>)}</div>}
+              {p.options.length > 0 && <div className="variant-fields">{p.options.map(o => (
+                <div className="variant-option-field" key={o.label}>
+                  <b className="variant-option-title">{o.label}</b>
+                  {/bahan/i.test(o.label) ? (
+                    <div className="variant-visual-grid">
+                      {o.values.map(value => {
+                        const image = o.valueImages?.[value]?.[0]
+                        return <button type="button" key={value} className={selected[o.label] === value ? 'selected' : ''} onClick={() => setVariant(v => ({ ...v, [o.label]: value }))}>
+                          <span className="variant-visual-image">{image ? <img src={image} alt={value} loading="lazy" /> : <span>{value.slice(0,1).toUpperCase()}</span>}</span>
+                          <span className="variant-visual-name">{value}</span>
+                          <small>{selected[o.label] === value ? 'Dipilih' : 'Pilih bahan'}</small>
+                        </button>
+                      })}
+                    </div>
+                  ) : (
+                    <select value={selected[o.label]} onChange={e => setVariant(v => ({ ...v, [o.label]: e.target.value }))}>{o.values.map(v => <option key={v} value={v}>{v}</option>)}</select>
+                  )}
+                </div>
+              ))}</div>}
               <label className="quantity-field">Jumlah (minimum {p.minOrder} {p.quantityUnit})<input type="number" min={p.minOrder} step="1" value={quantity} onChange={e => setQuantity(Math.max(p.minOrder, Math.floor(Number(e.target.value) || p.minOrder)))}/></label>
             </>
           )}
