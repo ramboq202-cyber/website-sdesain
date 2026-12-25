@@ -359,7 +359,7 @@ export function ContentPage({ kind }: { kind: string }) {
               const hasContact = Boolean(phone || c.email || c.address || c.opening_hours)
               return hasContact ? (
                 <>
-                  {phone && <p><Phone size={15} /> <a href={buildWhatsAppUrl(resolveWhatsappNumber(c), 'Halo SDESAIN Percetakan, saya ingin bertanya tentang layanan cetak.')} target="_blank" rel="noopener noreferrer">{phone}</a></p>}
+                  {phone && <p><Phone size={15} /> {buildWhatsAppUrl(resolveWhatsappNumber(c), 'Halo SDESAIN Percetakan, saya ingin bertanya tentang layanan cetak.') ? <a href={buildWhatsAppUrl(resolveWhatsappNumber(c), 'Halo SDESAIN Percetakan, saya ingin bertanya tentang layanan cetak.') || undefined} target="_blank" rel="noopener noreferrer">{phone}</a> : phone}</p>}
                   {c.email && <p><Mail size={15} /> <a href={`mailto:${c.email}`}>{c.email}</a></p>}
                   {c.address && <p><MapPin size={15} /> {c.address}</p>}
                   {c.opening_hours && <p><Clock size={15} /> {c.opening_hours}</p>}
