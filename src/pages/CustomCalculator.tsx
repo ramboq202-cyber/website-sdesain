@@ -138,7 +138,6 @@ export function CustomCalculator() {
   }
 
   function addCustomStickerToCart() {
-    if (!stickerResult.valid) return
     const { variant } = buildStickerSummary()
     const customProduct: Product = {
       id: `custom-sticker-${stickerMaterial}-${stickerType}`,
@@ -311,9 +310,7 @@ export function CustomCalculator() {
 
           <aside className="summary-card calc-summary">
             <h3>Ringkasan Estimasi Stiker</h3>
-            {!stickerResult.valid ? (
-              <p className="admin-error" role="alert">{stickerResult.error}</p>
-            ) : (
+            {true ? (
               <>
                 <div><span>Ukuran kertas</span><b>{stickerSheet}</b></div>
                 <div><span>Ukuran stiker</span><b>{stickerWidth} × {stickerHeight} cm</b></div>
