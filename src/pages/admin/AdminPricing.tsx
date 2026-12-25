@@ -20,7 +20,17 @@ export function AdminPricing() {
       .maybeSingle()
     if (err) setError('Konfigurasi kalkulator gagal dimuat.')
     else if (data?.value) {
-      setConfig({ ...defaultSiteSettings.calculator_config, ...(data.value as Partial<CalculatorConfig>) })
+      const saved = data.value as Partial<CalculatorConfig>
+      setConfig({
+        ...defaultSiteSettings.calculator_config,
+        ...saved,
+        sticker: {
+          ...defaultSiteSettings.calculator_config.sticker,
+          ...(saved.sticker || {}),
+          price_rules: saved.sticker?.price_rules ?? defaultSiteSettings.calculator_config.sticker.price_rules ?? [],
+        },
+        large_format: { ...defaultSiteSettings.calculator_config.large_format, ...(saved.large_format || {}) },
+      })
     }
     setLoading(false)
   }, [])
@@ -117,6 +127,33 @@ export function AdminPricing() {
                   <td><input type="number" min="0" value={m.price_per_sheet} onChange={e => { const next = [...config.sticker.materials]; next[idx] = { ...m, price_per_sheet: Number(e.target.value) }; setConfig({ ...config, sticker: { ...config.sticker, materials: next } }) }} /></td>
                   <td><input type="number" min="0" value={m.price_per_piece} onChange={e => { const next = [...config.sticker.materials]; next[idx] = { ...m, price_per_piece: Number(e.target.value) }; setConfig({ ...config, sticker: { ...config.sticker, materials: next } }) }} /></td>
                   <td><button type="button" className="admin-icon-button danger" onClick={() => setConfig({ ...config, sticker: { ...config.sticker, materials: config.sticker.materials.filter((_, i) => i !== idx) } })}><Trash2 size={14} /></button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="admin-editor">
+        <div className="admin-editor-title">
+          <h3>Harga Stiker berdasarkan Bahan, Ukuran &amp; Lembar</h3>
+          <button type="button" className="admin-secondary" onClick={() => setConfig({
+            ...config,
+            sticker: { ...config.sticker, price_rules: [...(config.sticker.price_rules || []), { material: 'Chromo', size: '3 × 3 cm', sheet: 'A4', price_per_sheet: null }] },
+          })}><Plus size={14} /> Tambah Kombinasi Harga</button>
+        </div>
+        <p>Isi harga hanya untuk kombinasi yang sudah dipastikan. Harga kosong atau 0 akan ditampilkan sebagai “Konfirmasi Harga ke Admin”.</p>
+        <div className="admin-table-scroll">
+          <table>
+            <thead><tr><th>Bahan</th><th>Ukuran</th><th>Lembar</th><th>Harga / lembar (Rp)</th><th>Aksi</th></tr></thead>
+            <tbody>
+              {(config.sticker.price_rules || []).map((rule, idx) => (
+                <tr key={idx}>
+                  <td><input value={rule.material} onChange={e => { const next = [...(config.sticker.price_rules || [])]; next[idx] = { ...rule, material: e.target.value }; setConfig({ ...config, sticker: { ...config.sticker, price_rules: next } }) }} /></td>
+                  <td><input value={rule.size} onChange={e => { const next = [...(config.sticker.price_rules || [])]; next[idx] = { ...rule, size: e.target.value }; setConfig({ ...config, sticker: { ...config.sticker, price_rules: next } }) }} placeholder="mis. 3 × 3 cm" /></td>
+                  <td><select value={rule.sheet} onChange={e => { const next = [...(config.sticker.price_rules || [])]; next[idx] = { ...rule, sheet: e.target.value as 'A4' | 'A3' }; setConfig({ ...config, sticker: { ...config.sticker, price_rules: next } }) }}><option value="A4">A4</option><option value="A3">A3</option></select></td>
+                  <td><input type="number" min="0" value={rule.price_per_sheet ?? ''} placeholder="Kosong = konfirmasi admin" onChange={e => { const next = [...(config.sticker.price_rules || [])]; next[idx] = { ...rule, price_per_sheet: e.target.value === '' ? null : Number(e.target.value) }; setConfig({ ...config, sticker: { ...config.sticker, price_rules: next } }) }} /></td>
+                  <td><button type="button" className="admin-icon-button danger" onClick={() => setConfig({ ...config, sticker: { ...config.sticker, price_rules: (config.sticker.price_rules || []).filter((_, i) => i !== idx) } })}><Trash2 size={14} /></button></td>
                 </tr>
               ))}
             </tbody>
