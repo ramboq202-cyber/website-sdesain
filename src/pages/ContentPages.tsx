@@ -345,7 +345,7 @@ export function ContentPage({ kind }: { kind: string }) {
         window.open(waUrl, '_blank', 'noopener,noreferrer')
         setContactStatus('Pesan dibuka di WhatsApp SDESAIN.')
       } else {
-        setContactStatus('Formulir tervalidasi. Nomor WhatsApp resmi SDESAIN belum dikonfigurasi oleh admin di Dashboard.')
+        setContactStatus('Pertanyaan Anda sudah siap. Silakan hubungi admin SDESAIN melalui kanal kontak yang tersedia.')
       }
     }
     return (
@@ -354,10 +354,20 @@ export function ContentPage({ kind }: { kind: string }) {
         <div className="account-grid">
           <div className="content-panel" style={{ margin: 0 }}>
             <h3>Informasi Kontak</h3>
-            <p><Phone size={15} /> {c.phone || resolveWhatsappNumber(c) || 'Nomor kontak resmi diatur melalui Dashboard Admin'}</p>
-            <p><Mail size={15} /> {c.email || 'Email resmi diatur melalui Dashboard Admin'}</p>
-            <p><MapPin size={15} /> {c.address || 'Alamat resmi diatur melalui Dashboard Admin'}</p>
-            {c.opening_hours && <p><Clock size={15} /> {c.opening_hours}</p>}
+            {(() => {
+              const phone = c.phone || resolveWhatsappNumber(c)
+              const hasContact = Boolean(phone || c.email || c.address || c.opening_hours)
+              return hasContact ? (
+                <>
+                  {phone && <p><Phone size={15} /> <a href={buildWhatsAppUrl(resolveWhatsappNumber(c), 'Halo SDESAIN Percetakan, saya ingin bertanya tentang layanan cetak.')} target="_blank" rel="noopener noreferrer">{phone}</a></p>}
+                  {c.email && <p><Mail size={15} /> <a href={`mailto:${c.email}`}>{c.email}</a></p>}
+                  {c.address && <p><MapPin size={15} /> {c.address}</p>}
+                  {c.opening_hours && <p><Clock size={15} /> {c.opening_hours}</p>}
+                </>
+              ) : (
+                <p className="form-note">Informasi kontak sedang diperbarui. Silakan kirim pertanyaan melalui formulir ini.</p>
+              )
+            })()}
           </div>
           <form className="content-panel contact-form" onSubmit={submitContact} style={{ margin: 0 }}>
             <h3>Kirim Pertanyaan</h3>
