@@ -310,7 +310,7 @@ export function CustomCalculator() {
 
           <aside className="summary-card calc-summary">
             <h3>Ringkasan Estimasi Stiker</h3>
-            {true ? (
+            {true && (
               <>
                 <div><span>Ukuran kertas</span><b>{stickerSheet}</b></div>
                 <div><span>Ukuran stiker</span><b>{stickerWidth} × {stickerHeight} cm</b></div>
