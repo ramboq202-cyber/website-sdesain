@@ -268,7 +268,21 @@ export function useSiteSettings() {
           for (const row of data) {
             const key = row.key as keyof SiteSettings
             if (key in merged && row.value && typeof row.value === 'object') {
-              merged[key] = { ...defaultSiteSettings[key], ...(row.value as object) } as never
+              if (key === 'calculator_config') {
+                const saved = row.value as Partial<CalculatorConfig>
+                merged.calculator_config = {
+                  ...defaultSiteSettings.calculator_config,
+                  ...saved,
+                  sticker: {
+                    ...defaultSiteSettings.calculator_config.sticker,
+                    ...(saved.sticker || {}),
+                    price_rules: saved.sticker?.price_rules ?? defaultSiteSettings.calculator_config.sticker.price_rules ?? [],
+                  },
+                  large_format: { ...defaultSiteSettings.calculator_config.large_format, ...(saved.large_format || {}) },
+                }
+              } else {
+                merged[key] = { ...defaultSiteSettings[key], ...(row.value as object) } as never
+              }
             }
           }
           settingsCache = merged
