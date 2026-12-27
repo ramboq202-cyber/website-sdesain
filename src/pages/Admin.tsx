@@ -32,8 +32,8 @@ type DashboardMetrics = {
 
 const navItems: { key: SectionKey; icon: typeof LayoutDashboard; label: string }[] = [
   { key: 'dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { key: 'catalog', icon: Package, label: 'Produk & Kategori' },
-  { key: 'pricing', icon: Calculator, label: 'Kalkulator & Harga' },
+  { key: 'catalog', icon: Package, label: 'Produk & Media' },
+  { key: 'pricing', icon: Calculator, label: 'Harga & Kalkulator' },
   { key: 'orders', icon: ShoppingCart, label: 'Pesanan' },
   { key: 'customers', icon: Users, label: 'Pelanggan' },
   { key: 'operations', icon: CreditCard, label: 'Pembayaran & Ongkir' },
@@ -369,8 +369,8 @@ export function Admin() {
             </div>
 
             <div className="admin-module-grid">
-              <button type="button" onClick={() => setSection('catalog')}><Package /><b>Produk &amp; Kategori</b><span>CRUD katalog, varian, harga, &amp; foto.</span></button>
-              <button type="button" onClick={() => setSection('pricing')}><Calculator /><b>Kalkulator &amp; Harga</b><span>Atur tarif stiker &amp; large format tanpa edit kode.</span></button>
+              <button type="button" onClick={() => setSection('catalog')}><Package /><b>Produk &amp; Media</b><span>Atur katalog, bahan, foto, galeri, dan video produk.</span></button>
+              <button type="button" onClick={() => setSection('pricing')}><Calculator /><b>Harga &amp; Kalkulator</b><span>Kelola harga stiker dan large format dari satu halaman.</span></button>
               <button type="button" onClick={() => setSection('orders')}><ShoppingCart /><b>Pesanan</b><span>Verifikasi pembayaran, status produksi, resi &amp; CSV.</span></button>
               <button type="button" onClick={() => setSection('promotions')}><Tag /><b>Promo &amp; Kupon</b><span>Buat promo persentase/nominal &amp; kode kupon.</span></button>
               <button type="button" onClick={() => setSection('cms')}><FileText /><b>CMS &amp; Konten</b><span>Homepage, carousel, blog, portfolio, FAQ, kontak &amp; SEO.</span></button>
