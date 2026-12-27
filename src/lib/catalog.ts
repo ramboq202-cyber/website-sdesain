@@ -71,14 +71,20 @@ export function useCatalog() {
         })
         optionsByProduct.set(option.product_id, list)
       }
+      const galleryResult = await supabase!.from('product_images').select('product_id,storage_path,sort_order').order('sort_order')
+      const firstGalleryImage = new Map<string, string>()
+      for (const item of galleryResult.data || []) {
+        if (!firstGalleryImage.has(item.product_id)) firstGalleryImage.set(item.product_id, item.storage_path)
+      }
       const videoByProduct = new Map<string, string>()
       for (const video of videoResult.data || []) {
         if (!videoByProduct.has(video.product_id)) videoByProduct.set(video.product_id, supabase!.storage.from('product-videos').getPublicUrl(video.storage_path).data.publicUrl)
       }
       const mapped: Product[] = (productResult.data || []).map((row: DbProduct) => {
-        const image = row.cover_image_path
-          ? supabase!.storage.from('product-images').getPublicUrl(row.cover_image_path).data.publicUrl
-          : '/assets/brand/logo-bulat.webp'
+        const imagePath = row.cover_image_path || firstGalleryImage.get(row.id)
+        const image = imagePath
+          ? supabase!.storage.from('product-images').getPublicUrl(imagePath).data.publicUrl
+          : ''
         return {
           id: row.id, name: row.name, category: categoryForProduct.get(row.id) || 'Lainnya',
           price: Number(row.starting_price || 0), priceKnown: row.pricing_type !== 'quote' && row.starting_price !== null,
