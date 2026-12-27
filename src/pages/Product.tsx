@@ -194,6 +194,7 @@ export function ProductDetail() {
               ))}
             </div>
           )}
+          {p.videoUrl && <section className="product-video-panel"><div className="product-video-heading"><b>Video Produk</b><span>Kenali detail produk melalui video</span></div><video controls playsInline preload="metadata" src={p.videoUrl} aria-label={`Video produk ${p.name}`} /></section>}
           <div className="delivery-info-box">
             <Truck size={18} />
             <div>
