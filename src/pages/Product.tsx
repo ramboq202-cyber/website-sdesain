@@ -78,7 +78,7 @@ export function ProductDetail() {
     setActiveImage(selectedImages[0] || gallery[0] || p.image)
   }, [p?.id, variant, gallery])
 
-  if (loading) return <div className="wrap page-wrap"><div className="empty-state">Memuat detail produk...</div></div>
+  if (loading) return <div className="wrap page-wrap product-detail-page"><div className="empty-state">Memuat detail produk...</div></div>
   if (!p) {
     return (
       <div className="wrap page-wrap">
@@ -173,9 +173,9 @@ export function ProductDetail() {
         <Link to="/produk">Produk</Link><ChevronRight size={14} />
         <span aria-current="page">{p.name}</span>
       </nav>
-      <div className="detail-layout">
-        <div className="detail-media-column">
-          <div className={`detail-image${isStickerCustom ? ' sticker-detail-image' : ''}`}>
+      <div className="detail-layout detail-layout-reference">
+        <div className="detail-media-column detail-media-column-reference">
+          <div className={`detail-image detail-image-reference${isStickerCustom ? ' sticker-detail-image' : ''}`}>
             {(activeImage || p.image) ? <img src={activeImage || p.image} alt={`Contoh visual ${p.name}`} /> : <div className="detail-image-placeholder"><span className="catalog-placeholder-mark">S</span><b>{p.name}</b><small>Foto produk belum diunggah</small></div>}
             <span className="image-caption">{selectedImageGroup ? `Varian: ${selected[selectedImageGroup.label]}` : 'Referensi visual produk'}</span>
           </div>
@@ -204,7 +204,7 @@ export function ProductDetail() {
           </div>
         </div>
 
-        <div className="detail-info">
+        <div className="detail-info detail-info-reference">
           <div className="product-order-steps" aria-label="Tahapan pemesanan">
             <span className="active"><i>1</i> Spesifikasi</span><span><i>2</i> Jumlah</span><span><i>3</i> Upload</span>
           </div>
@@ -224,7 +224,7 @@ export function ProductDetail() {
           )}
 
           {isStickerCustom ? (
-            <section className="sticker-config-panel" aria-label="Konfigurasi Stiker Custom">
+            <section className="sticker-config-panel configurator-panel-reference" aria-label="Konfigurasi Stiker Custom">
               <div className="sticker-config-heading"><span className="eyebrow">PILIH SPESIFIKASI</span><h2>Atur Stiker Custom</h2><p>Harga dan kapasitas produksi dikonfirmasi admin sebelum pesanan diproses.</p></div>
               <div className="sticker-material-grid">
                 {p.options.flatMap(o => o.values.map(value => {
@@ -254,7 +254,7 @@ export function ProductDetail() {
             </section>
           ) : (
             <>
-              {p.options.length > 0 && <div className="variant-fields">{p.options.map(o => (
+              {p.options.length > 0 && <div className="variant-fields configurator-fields-reference">{p.options.map(o => (
                 <div className="variant-option-field" key={o.label}>
                   {/bahan/i.test(o.label) ? (
                     <>
@@ -306,7 +306,7 @@ export function ProductDetail() {
             </Link>
           )}
 
-          <div className="design-upload-box">
+          <div className="design-upload-box design-upload-box-reference">
             <label className="upload-label">
               <Upload size={16} />
               <span>Unggah Desain (opsional — PDF, PNG, JPG, WEBP, SVG, ZIP; maks. 25 MB)</span>
@@ -328,12 +328,12 @@ export function ProductDetail() {
             />
           </div>
 
-          <section className="product-order-summary" aria-label="Ringkasan pesanan">
+          <section className="product-order-summary product-order-summary-reference" aria-label="Ringkasan pesanan">
             <div><small>Ringkasan pesanan</small><b>{quantity} {isStickerCustom ? orderUnit : p.quantityUnit}</b></div>
             <div className="product-order-summary-options">{Object.entries(selected).map(([label, value]) => <span key={label}>{label}: <b>{value}</b></span>)}</div>
             <strong>{isStickerCustom ? (hasStickerPrice ? formatRupiah(Number(stickerPriceRule?.price_per_sheet)) : 'Harga dikonfirmasi admin') : p.priceKnown === false ? 'Harga dikonfirmasi admin' : formatRupiah(estimatedTotal)}</strong>
           </section>
-          <div className="detail-actions">
+          <div className="detail-actions detail-actions-reference">
             {isStickerCustom && stickerWaUrl ? <a className="btn btn-whatsapp" href={stickerWaUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Konfirmasi ke Admin</a> : null}
             {isProductOrderable(p) ? (
               <>
