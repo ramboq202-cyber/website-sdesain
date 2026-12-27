@@ -3,7 +3,7 @@ on:
   push:
     branches: [main, 'feat/sdesain-website-foundation', 'feat/sdesain-commerce-readiness', 'sdesain-v2-deploy', 'feat/sdesain-reference-storefront']
   pull_request:
-    branches: [main]
+    branches: [main, 'sdesain-v2-deploy']
 jobs:
   build:
     runs-on: ubuntu-latest
