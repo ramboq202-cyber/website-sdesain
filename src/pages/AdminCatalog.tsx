@@ -32,6 +32,8 @@ export function AdminCatalog() {
   const [categoryDescription, setCategoryDescription] = useState('')
   const [editingCategory, setEditingCategory] = useState<string | null>(null)
   const [imageFile, setImageFile] = useState<File | null>(null)
+  const [videoFile, setVideoFile] = useState<File | null>(null)
+  const [videoPath, setVideoPath] = useState<string | null>(null)
   const [variantImageFiles, setVariantImageFiles] = useState<Record<string, File[]>>({})
   const [variantImagePaths, setVariantImagePaths] = useState<Record<string, string[]>>({})
   const [loading, setLoading] = useState(true)
@@ -63,7 +65,8 @@ export function AdminCatalog() {
 
   function editProduct(product: ProductRow) {
     setForm({ ...product, short_description: product.short_description || '', description: product.description || '', cover_image_path: product.cover_image_path || '', category_id: productCategories[product.id] || '' })
-    setImageFile(null); setVariantImageFiles({}); setVariantImagePaths({}); setError(''); setNotice(''); setOptionsText('')
+    setImageFile(null); setVideoFile(null); setVideoPath(null); setVariantImageFiles({}); setVariantImagePaths({}); setError(''); setNotice(''); setOptionsText('')
+    if (supabase) void supabase.from('product_videos').select('storage_path').eq('product_id', product.id).eq('is_active', true).order('sort_order').limit(1).maybeSingle().then(({data}) => setVideoPath(data?.storage_path || null))
     if (supabase) {
       void supabase.from('product_options').select('id,name,sort_order').eq('product_id', product.id).order('sort_order').then(async ({ data, error: optionError }) => {
         if (optionError) { setError('Opsi produk gagal dimuat.'); return }
@@ -108,6 +111,14 @@ export function AdminCatalog() {
     setSaving(true); setError(''); setNotice('')
     try {
       const imagePath = await uploadImage()
+      let savedVideoPath = videoPath
+      if (videoFile) {
+        if (!['video/mp4','video/webm','video/quicktime'].includes(videoFile.type) || videoFile.size > 50 * 1024 * 1024) throw new Error('Video harus MP4, WebM, atau MOV dengan ukuran maksimal 50 MB.')
+        const ext = videoFile.name.split('.').pop()?.toLowerCase() || 'mp4'
+        savedVideoPath = `products/${form.id || crypto.randomUUID()}/${crypto.randomUUID()}.${ext}`
+        const { error: videoUploadError } = await supabase.storage.from('product-videos').upload(savedVideoPath, videoFile, { upsert: false, contentType: videoFile.type })
+        if (videoUploadError) throw videoUploadError
+      }
       const payload = {
         name: form.name.trim(), slug: slugify(form.slug || form.name),
         short_description: form.short_description || null, description: form.description || null,
@@ -129,6 +140,13 @@ export function AdminCatalog() {
       if (deleteLinkError) throw deleteLinkError
       const { error: linkError } = await supabase.from('product_categories').insert({ product_id: productId, category_id: form.category_id })
       if (linkError) throw linkError
+      if (savedVideoPath) {
+        const { error: videoSaveError } = await supabase.from('product_videos').upsert({ product_id: productId, storage_path: savedVideoPath, title: form.name.trim(), sort_order: 0, is_active: true }, { onConflict: 'product_id' })
+        if (videoSaveError) throw videoSaveError
+      } else if (form.id) {
+        const { error: videoDeleteError } = await supabase.from('product_videos').delete().eq('product_id', productId)
+        if (videoDeleteError) throw videoDeleteError
+      }
       if (optionsText.trim()) {
         const groups = optionsText.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
           const splitAt = line.indexOf(':')
@@ -175,7 +193,7 @@ export function AdminCatalog() {
           if (valueError) throw valueError
         }
       }
-      setForm(emptyProduct); setImageFile(null); setOptionsText(''); setVariantImageFiles({}); setVariantImagePaths({}); setVariantImageFiles({}); setVariantImagePaths({}); setNotice('Produk berhasil disimpan.')
+      setForm(emptyProduct); setImageFile(null); setVideoFile(null); setVideoPath(null); setOptionsText(''); setVariantImageFiles({}); setVariantImagePaths({}); setVariantImageFiles({}); setVariantImagePaths({}); setNotice('Produk berhasil disimpan.')
       await load()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Produk gagal disimpan. Periksa kembali data dan izin database.')
@@ -249,6 +267,7 @@ export function AdminCatalog() {
             })
           })}
           <label className="admin-span-2">Foto utama produk (JPG, PNG, WEBP, AVIF; maks. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e => setImageFile(e.target.files?.[0] || null)}/>{form.cover_image_path && !imageFile && <small>Foto tersimpan: {form.cover_image_path}</small>}</label>
+          <label className="admin-span-2">Video produk (MP4, WebM, MOV; maks. 50 MB)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e => setVideoFile(e.target.files?.[0] || null)}/><small>{videoFile ? `Video baru: ${videoFile.name}` : videoPath ? 'Video produk sudah tersimpan. Pilih file baru untuk menggantinya.' : 'Belum ada video. Video bersifat opsional.'}</small></label>
           <label className="admin-check"><input type="checkbox" checked={form.is_featured} onChange={e => setForm({ ...form, is_featured: e.target.checked })}/> Tampilkan sebagai produk pilihan</label>
           <label className="admin-check"><input type="checkbox" checked={form.is_published} onChange={e => setForm({ ...form, is_published: e.target.checked })}/> Publikasikan produk</label>
         </div>
