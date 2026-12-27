@@ -108,6 +108,12 @@ export function AdminCatalog() {
     if (!supabase || saving) return
     if (!form.category_id) { setError('Pilih kategori produk terlebih dahulu.'); return }
     if (form.pricing_type === 'fixed' && (form.starting_price === null || form.starting_price < 0)) { setError('Harga produk tetap harus diisi dengan nilai yang valid.'); return }
+    if (form.is_published && !imageFile && !form.cover_image_path) {
+      const { data: galleryImages, error: galleryError } = form.id
+        ? await supabase.from('product_images').select('storage_path').eq('product_id', form.id).limit(1)
+        : { data: [], error: null }
+      if (galleryError || !galleryImages?.length) { setError('Tambahkan foto utama produk sebelum mempublikasikannya.'); return }
+    }
     setSaving(true); setError(''); setNotice('')
     try {
       const imagePath = await uploadImage()
@@ -253,7 +259,7 @@ export function AdminCatalog() {
           <label>Jenis stok<select value={form.stock_type} onChange={e => setForm({ ...form, stock_type: e.target.value as ProductForm['stock_type'] })}><option value="made_to_order">Dibuat sesuai pesanan</option><option value="unlimited">Tidak terbatas</option><option value="limited">Stok terbatas</option></select></label>
           <label className="admin-span-2">Deskripsi singkat<input value={form.short_description || ''} onChange={e => setForm({ ...form, short_description: e.target.value })}/></label>
           <label className="admin-span-2">Deskripsi lengkap<textarea rows={4} value={form.description || ''} onChange={e => setForm({ ...form, description: e.target.value })}/></label>
-          <label className="admin-span-2">Opsi / varian produk (satu opsi per baris)<textarea rows={4} value={optionsText} onChange={e => setOptionsText(e.target.value)} placeholder={'Ukuran: A4, A3 | 5000\nBahan: Vinyl, Chromo'} /><small>Format: Nama opsi: Nilai 1, Nilai 2 | tambahan harga. Jika diisi, opsi lama akan diganti. Kosongkan bila tanpa opsi.</small></label>
+          <label className="admin-span-2">Opsi / varian produk (satu opsi per baris)<textarea rows={4} value={optionsText} onChange={e => setOptionsText(e.target.value)} placeholder={'Ukuran: A4, A3 | 5000\nBahan: Vinyl, Chromo'} /><small>Format: Nama opsi: Nilai 1, Nilai 2 | tambahan harga. Setiap nilai akan memiliki area upload galeri foto sendiri di bawah. Jika diisi saat edit, opsi lama akan diganti.</small></label>
           {optionsText.split('\n').map(line => line.trim()).filter(Boolean).flatMap(line => {
             const splitAt = line.indexOf(':')
             if (splitAt < 1) return []
@@ -266,7 +272,7 @@ export function AdminCatalog() {
               return <div className="admin-span-2 variant-image-upload" key={imageKey}><label>Foto varian — {groupName}: {valueName}<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple onChange={e => setVariantImageFiles(current => ({ ...current, [imageKey]: Array.from(e.target.files || []) }))}/></label><small>{existingCount ? `${existingCount} foto tersimpan` : 'Belum ada foto varian'}{newCount ? ` · ${newCount} foto baru dipilih` : ''}. Pilih beberapa foto sekaligus.</small>{existingCount > 0 && <div className="variant-image-preview">{(variantImagePaths[imageKey] || []).map(path => <img key={path} src={supabase!.storage.from('product-images').getPublicUrl(path).data.publicUrl} alt={`Foto ${valueName}`} />)}</div>}</div>
             })
           })}
-          <label className="admin-span-2">Foto utama produk (JPG, PNG, WEBP, AVIF; maks. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e => setImageFile(e.target.files?.[0] || null)}/>{form.cover_image_path && !imageFile && <small>Foto tersimpan: {form.cover_image_path}</small>}</label>
+          <label className="admin-span-2">Foto utama produk (JPG, PNG, WEBP, AVIF; maks. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e => setImageFile(e.target.files?.[0] || null)}/>{imageFile && <small>Foto baru dipilih: {imageFile.name}</small>}{form.cover_image_path && !imageFile && <small>Foto utama sudah tersimpan.</small>}{form.cover_image_path && supabase && <img className="admin-cover-preview" src={supabase.storage.from('product-images').getPublicUrl(form.cover_image_path).data.publicUrl} alt="Pratinjau foto utama produk" />}</label>
           <label className="admin-span-2">Video produk (MP4, WebM, MOV; maks. 50 MB)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e => setVideoFile(e.target.files?.[0] || null)}/><small>{videoFile ? `Video baru: ${videoFile.name}` : videoPath ? 'Video produk sudah tersimpan. Pilih file baru untuk menggantinya.' : 'Belum ada video. Video bersifat opsional.'}</small></label>
           <label className="admin-check"><input type="checkbox" checked={form.is_featured} onChange={e => setForm({ ...form, is_featured: e.target.checked })}/> Tampilkan sebagai produk pilihan</label>
           <label className="admin-check"><input type="checkbox" checked={form.is_published} onChange={e => setForm({ ...form, is_published: e.target.checked })}/> Publikasikan produk</label>
