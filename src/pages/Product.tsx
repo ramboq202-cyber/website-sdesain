@@ -273,7 +273,16 @@ export function ProductDetail() {
                   ) : (
                     <>
                     <b className="variant-option-title">{o.label}</b>
-                    <select value={selected[o.label]} onChange={e => setVariant(v => ({ ...v, [o.label]: e.target.value }))}>{o.values.map(v => <option key={v} value={v}>{v}</option>)}</select>
+                    <select className="variant-accessible-select" aria-label={o.label} value={selected[o.label]} onChange={e => setVariant(v => ({ ...v, [o.label]: e.target.value }))}>{o.values.map(v => <option key={v} value={v}>{v}</option>)}</select>
+                    <div className="product-option-cards">
+                      {o.values.map(value => (
+                        <button type="button" key={value} className={selected[o.label] === value ? 'selected' : ''} onClick={() => setVariant(v => ({ ...v, [o.label]: value }))}>
+                          <span>{value}</span>
+                          {Number(o.priceDeltas?.[value] || 0) > 0 && <small>+ {formatRupiah(Number(o.priceDeltas?.[value]))}</small>}
+                          {Number(o.priceDeltas?.[value] || 0) < 0 && <small>{formatRupiah(Number(o.priceDeltas?.[value]))}</small>}
+                        </button>
+                      ))}
+                    </div>
                     </>
                   )}
                 </div>
