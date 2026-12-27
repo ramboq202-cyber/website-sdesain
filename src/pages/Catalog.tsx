@@ -1,18 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Search, SlidersHorizontal, ArrowUpDown, ArrowRight, X, Calculator, Heart, Star } from 'lucide-react'
+import { Search, SlidersHorizontal, ArrowUpDown, ArrowRight, X, Calculator, Heart } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getProductPriceLabel } from '../data'
 import { useCatalog } from '../lib/catalog'
 import { usePageSeo } from '../lib/seo'
 import { useSiteSettings } from '../lib/settings'
-import { useShop } from '../store'
+import { useShopOptional } from '../store'
 
 type SortMode = 'Urutan awal' | 'Nama A-Z' | 'Harga Terendah' | 'Harga Tertinggi'
 
 export function Catalog() {
   const { settings } = useSiteSettings()
   const { products, categories, loading, error } = useCatalog()
-  const { wishlist, toggleWishlist } = useShop()
+  const shop = useShopOptional()
+  const wishlist = shop?.wishlist || []
+  const toggleWishlist = shop?.toggleWishlist || (() => undefined)
   const [searchParams, setSearchParams] = useSearchParams()
   const initialCategory = searchParams.get('kategori') || 'Semua'
   const [query, setQuery] = useState('')
