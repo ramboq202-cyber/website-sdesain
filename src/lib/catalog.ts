@@ -30,15 +30,16 @@ export function useCatalog() {
     async function load() {
       setLoading(true)
       setError('')
-      const [productResult, categoryResult, linkResult, optionResult, valueResult] = await Promise.all([
+      const [productResult, categoryResult, linkResult, optionResult, valueResult, videoResult] = await Promise.all([
         supabase!.from('products').select('id,name,slug,short_description,description,pricing_type,availability,min_order_qty,starting_price,cover_image_path,is_featured').eq('is_published', true).neq('availability', 'unavailable').order('created_at', { ascending: false }),
         supabase!.from('categories').select('id,name,description').eq('is_active', true).order('sort_order').order('name'),
         supabase!.from('product_categories').select('product_id,category_id'),
         supabase!.from('product_options').select('id,product_id,name,sort_order').order('sort_order'),
         supabase!.from('product_option_values').select('option_id,label,value,price_delta,sort_order,image_paths').eq('is_active', true).order('sort_order'),
+        supabase!.from('product_videos').select('product_id,storage_path').eq('is_active', true).order('sort_order'),
       ])
       if (!active) return
-      const failure = productResult.error || categoryResult.error || linkResult.error || optionResult.error || valueResult.error
+      const failure = productResult.error || categoryResult.error || linkResult.error || optionResult.error || valueResult.error || videoResult.error
       if (failure) {
         setError('Katalog belum dapat dimuat. Silakan coba muat ulang halaman.')
         setProducts([])
@@ -70,6 +71,10 @@ export function useCatalog() {
         })
         optionsByProduct.set(option.product_id, list)
       }
+      const videoByProduct = new Map<string, string>()
+      for (const video of videoResult.data || []) {
+        if (!videoByProduct.has(video.product_id)) videoByProduct.set(video.product_id, supabase!.storage.from('product-videos').getPublicUrl(video.storage_path).data.publicUrl)
+      }
       const mapped: Product[] = (productResult.data || []).map((row: DbProduct) => {
         const image = row.cover_image_path
           ? supabase!.storage.from('product-images').getPublicUrl(row.cover_image_path).data.publicUrl
@@ -79,7 +84,7 @@ export function useCatalog() {
           price: Number(row.starting_price || 0), priceKnown: row.pricing_type !== 'quote' && row.starting_price !== null,
           pricingType: row.pricing_type, availability: row.availability as Product['availability'],
           unit: 'pesanan', description: row.short_description || row.description || '',
-          image, badge: row.is_featured ? 'Pilihan' : undefined,
+          image, videoUrl: videoByProduct.get(row.id), badge: row.is_featured ? 'Pilihan' : undefined,
           options: optionsByProduct.get(row.id) || [], minOrder: row.min_order_qty,
           pricingQuantity: 1, quantityUnit: 'pesanan',
         }
