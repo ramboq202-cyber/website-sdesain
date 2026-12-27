@@ -1,6 +1,6 @@
 export type Product = {
   id: string; name: string; category: string; price: number; priceKnown?: boolean; pricingType?: 'fixed' | 'calculator' | 'quote'; availability?: 'available' | 'unavailable' | 'coming_soon' | 'whatsapp_only'; unit: string; description: string;
-  image: string; badge?: string; options: { label: string; values: string[]; priceDeltas?: Record<string, number>; valueImages?: Record<string, string[]> }[]; minOrder: number; pricingQuantity: number; quantityUnit: string;
+  image: string; videoUrl?: string; badge?: string; options: { label: string; values: string[]; priceDeltas?: Record<string, number>; valueImages?: Record<string, string[]> }[]; minOrder: number; pricingQuantity: number; quantityUnit: string;
 }
 export const categories = [
   { name: 'Stiker & Label', icon: '✳', description: 'Identitas produk yang menempel kuat.' },
