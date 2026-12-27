@@ -111,7 +111,7 @@ export function Catalog() {
                 <article className="product-card catalog-product-card" key={p.id}>
                   <div className="product-image catalog-product-image">
                     <Link to={'/produk/' + p.id} className="catalog-image-link" aria-label={`Lihat ${p.name}`}>
-                      <img src={p.image} alt={p.name} loading="lazy" onError={e => { e.currentTarget.src = '/assets/brand/logo-bulat.webp'; e.currentTarget.classList.add('image-fallback') }} />
+                      {p.image ? <img src={p.image} alt={p.name} loading="lazy" onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement?.classList.add('has-image-error') }} /> : <span className="catalog-image-placeholder"><span className="catalog-placeholder-mark">S</span><small>FOTO PRODUK</small><b>{p.name}</b><em>Tambahkan foto melalui Dashboard Admin</em></span>}
                     </Link>
                     {p.badge && <span className="product-badge">{p.badge}</span>}
                     <button type="button" className={`catalog-wishlist ${wishlist.includes(p.id) ? 'active' : ''}`} onClick={() => toggleWishlist(p.id)} aria-label={wishlist.includes(p.id) ? `Hapus ${p.name} dari favorit` : `Simpan ${p.name} ke favorit`} aria-pressed={wishlist.includes(p.id)}>
