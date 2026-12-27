@@ -176,7 +176,7 @@ export function ProductDetail() {
       <div className="detail-layout">
         <div className="detail-media-column">
           <div className={`detail-image${isStickerCustom ? ' sticker-detail-image' : ''}`}>
-            <img src={activeImage || p.image} alt={`Contoh visual ${p.name}`} />
+            {(activeImage || p.image) ? <img src={activeImage || p.image} alt={`Contoh visual ${p.name}`} /> : <div className="detail-image-placeholder"><span className="catalog-placeholder-mark">S</span><b>{p.name}</b><small>Foto produk belum diunggah</small></div>}
             <span className="image-caption">{selectedImageGroup ? `Varian: ${selected[selectedImageGroup.label]}` : 'Referensi visual produk'}</span>
           </div>
           {displayGallery.length > 1 && (
@@ -205,6 +205,9 @@ export function ProductDetail() {
         </div>
 
         <div className="detail-info">
+          <div className="product-order-steps" aria-label="Tahapan pemesanan">
+            <span className="active"><i>1</i> Spesifikasi</span><span><i>2</i> Jumlah</span><span><i>3</i> Upload</span>
+          </div>
           <span className="eyebrow">{p.category}</span>
           <h1>{p.name}</h1>
           <p>{p.description}</p>
@@ -325,6 +328,11 @@ export function ProductDetail() {
             />
           </div>
 
+          <section className="product-order-summary" aria-label="Ringkasan pesanan">
+            <div><small>Ringkasan pesanan</small><b>{quantity} {isStickerCustom ? orderUnit : p.quantityUnit}</b></div>
+            <div className="product-order-summary-options">{Object.entries(selected).map(([label, value]) => <span key={label}>{label}: <b>{value}</b></span>)}</div>
+            <strong>{isStickerCustom ? (hasStickerPrice ? formatRupiah(Number(stickerPriceRule?.price_per_sheet)) : 'Harga dikonfirmasi admin') : p.priceKnown === false ? 'Harga dikonfirmasi admin' : formatRupiah(estimatedTotal)}</strong>
+          </section>
           <div className="detail-actions">
             {isStickerCustom && stickerWaUrl ? <a className="btn btn-whatsapp" href={stickerWaUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Konfirmasi ke Admin</a> : null}
             {isProductOrderable(p) ? (
