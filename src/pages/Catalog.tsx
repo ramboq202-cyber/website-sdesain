@@ -60,10 +60,9 @@ export function Catalog() {
 
   return (
     <div className="page-wrap wrap catalog-page">
-      <div className="page-banner catalog-hero">
-        <span className="eyebrow">KOLEKSI SDESAIN</span>
-        <h1>Katalog Produk</h1>
-        <p>Temukan solusi cetak untuk kebutuhan bisnis, kemasan, promosi, dan personal Anda.</p>
+      <div className="page-banner catalog-hero catalog-hero-reference">
+        <div><span className="eyebrow">KOLEKSI SDESAIN</span><h1>Temukan Produk Cetak Anda</h1><p>Solusi cetak untuk kebutuhan bisnis, kemasan, promosi, dan personal Anda.</p></div>
+        <span className="catalog-hero-mark" aria-hidden="true">S</span>
       </div>
 
       <div className="catalog-layout catalog-layout-premium">
@@ -106,23 +105,23 @@ export function Catalog() {
           </div>
 
           {loading ? <div className="empty-state">Memuat katalog produk...</div> : error ? <div className="empty-state" role="alert">{error}</div> : (
-            <div className="product-grid catalog-product-grid">
+            <div className="product-grid catalog-product-grid catalog-product-grid-reference">
               {list.map(p => (
-                <article className="product-card catalog-product-card" key={p.id}>
-                  <div className="product-image catalog-product-image">
+                <article className="product-card catalog-product-card catalog-product-card-reference" key={p.id}>
+                  <div className="product-image catalog-product-image catalog-product-image-reference">
                     <Link to={'/produk/' + p.id} className="catalog-image-link" aria-label={`Lihat ${p.name}`}>
-                      {p.image ? <img src={p.image} alt={p.name} loading="lazy" onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement?.classList.add('has-image-error') }} /> : <span className="catalog-image-placeholder"><span className="catalog-placeholder-mark">S</span><small>FOTO PRODUK</small><b>{p.name}</b><em>Tambahkan foto melalui Dashboard Admin</em></span>}
+                      {p.image ? <img src={p.image} alt={p.name} loading="lazy" onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement?.classList.add('has-image-error') }} /> : <span className="catalog-image-placeholder"><span className="catalog-placeholder-mark">S</span><small>SDESAIN PERCETAKAN</small><b>{p.name}</b><em>Foto produk segera tersedia</em></span>}
                     </Link>
                     {p.badge && <span className="product-badge">{p.badge}</span>}
                     <button type="button" className={`catalog-wishlist ${wishlist.includes(p.id) ? 'active' : ''}`} onClick={() => toggleWishlist(p.id)} aria-label={wishlist.includes(p.id) ? `Hapus ${p.name} dari favorit` : `Simpan ${p.name} ke favorit`} aria-pressed={wishlist.includes(p.id)}>
                       <Heart size={19} fill={wishlist.includes(p.id) ? 'currentColor' : 'none'}/>
                     </button>
                   </div>
-                  <Link to={'/produk/' + p.id} className="product-info catalog-product-info">
+                  <Link to={'/produk/' + p.id} className="product-info catalog-product-info catalog-product-info-reference">
                     <small>{p.category}</small>
                     <b>{p.name}</b>
                     <strong>{getProductPriceLabel(p)}</strong>
-                    <span className="product-cta">Lihat Detail <ArrowRight size={14}/></span>
+                    <span className="product-cta">Lihat detail produk <ArrowRight size={15}/></span>
                   </Link>
                 </article>
               ))}
