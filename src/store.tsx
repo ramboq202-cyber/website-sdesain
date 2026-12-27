@@ -114,8 +114,12 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>
 }
 
+export function useShopOptional() {
+  return useContext(ShopContext)
+}
+
 export function useShop() {
-  const value = useContext(ShopContext)
+  const value = useShopOptional()
   if (!value) throw new Error('useShop must be used inside ShopProvider')
   return value
 }
